@@ -210,3 +210,4 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Limpieza total de Juanita (a petición): numeración 01–06 / 06 en las páginas de local (ES/EN), `og.jpg` con «6 locales», borrada la redirección `/juanita-2-0/`, quitada la mención de `llms.txt` y Juanita fuera de la herramienta del menú del día (`menu/`).
   - Google Business: fichas repartidas en dos grupos de la cuenta. «Sin agrupar»: Green Discoteca, Green Restaurante, La Chula, La Traviesa (y un duplicado de La Traviesa). «GRUPO 2.0»: Las Tablas, La Pequeña, La Peluquería y Bar La Cresta 2.0.
   - Ficha de Juanita quitada de la cuenta de Google Business (sin marcarla cerrada). Antes se le quitaron la web, el teléfono y el WhatsApp del grupo.
+  - Portada: «6 razones para no volver a casa» (y contador 06), «Locales activos» 6, «Somos seis historias» y «6+ locales en Madrid» (antes decían 7).
