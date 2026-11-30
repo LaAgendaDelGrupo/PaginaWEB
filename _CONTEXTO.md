@@ -113,7 +113,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 
 **Juanita 2.0 (fuera del grupo desde el 30/11/2026):**
 - [x] Google Business (30/11): quitados de la ficha de Juanita la web, el teléfono y el WhatsApp del grupo (pendientes de que Google los apruebe). Revisadas las demás fichas: ninguna menciona a Juanita ni «7 locales».
-- [ ] Google Business: decidir qué se hace con la ficha de Juanita (sigue en la cuenta, «cerrado temporalmente»): pasar la propiedad al nuevo dueño o quitarla de la cuenta. Comprobar en unos días que se han aplicado los cambios pendientes.
+- [x] Google Business (30/11): ficha de Juanita quitada de la cuenta, sin marcarla «cerrada permanentemente», para que el nuevo dueño pueda reclamarla. Ya no la gestionamos.
 - [ ] Otras cuentas a su nombre: Instagram de Juanita, Fourvenues y cualquier otra que apunte a Grupo 2.0.
 - [ ] Search Console, en enero: comprobar que `/juanita-2-0/` (ya da 404) deja de salir.
 
@@ -208,4 +208,5 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - `pagina_redireccion()` admite destinos con dominio completo y conserva los parámetros de la URL (`?utm_…`).
   - **Juanita 2.0 deja el grupo (30/11).** Quitada de la portada: tarjeta, punto del menú lateral, cinta de nombres, pie, ficha (`D`), `HORARIOS`, `NOMBRES`, `KV_SLUG`, aviso legal y estilos. Portada con «6 locales» (numeración 01–06 / 06; Green pasa a diseño `alt` para seguir alternando). Borradas sus fotos y su logo. `llms.txt` dice que ya no forma parte del grupo. La redirección `/juanita-2-0/` → portada se mantiene. El mecanismo `D.<local>.closed` sigue disponible para otros cierres temporales.
   - Limpieza total de Juanita (a petición): numeración 01–06 / 06 en las páginas de local (ES/EN), `og.jpg` con «6 locales», borrada la redirección `/juanita-2-0/`, quitada la mención de `llms.txt` y Juanita fuera de la herramienta del menú del día (`menu/`).
-  - Google Business: fichas repartidas en dos grupos de la cuenta. «Sin agrupar»: Green Discoteca, Green Restaurante, Juanita, La Chula, La Traviesa (y un duplicado de La Traviesa). «GRUPO 2.0»: Las Tablas, La Pequeña, La Peluquería y Bar La Cresta 2.0.
+  - Google Business: fichas repartidas en dos grupos de la cuenta. «Sin agrupar»: Green Discoteca, Green Restaurante, La Chula, La Traviesa (y un duplicado de La Traviesa). «GRUPO 2.0»: Las Tablas, La Pequeña, La Peluquería y Bar La Cresta 2.0.
+  - Ficha de Juanita quitada de la cuenta de Google Business (sin marcarla cerrada). Antes se le quitaron la web, el teléfono y el WhatsApp del grupo.
