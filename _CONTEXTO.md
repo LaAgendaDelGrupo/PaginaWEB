@@ -1,6 +1,6 @@
 # WEB 2.0 · Contexto del proyecto
 
-> Última actualización: **19/11/2026**
+> Última actualización: **30/11/2026**
 > Este archivo sirve para seguir el proyecto desde cualquier ordenador. Se actualiza al final de cada sesión de trabajo.
 > No se publica en la web (empieza por «_»), pero **el repositorio de GitHub es público**: aquí nunca van contraseñas, tokens, PINs, claves de API ni datos privados.
 
@@ -102,9 +102,9 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [x] Search Console: «Validar corrección» de los 404 iniciada el 10/11. Google tarda hasta ~2 semanas; mirar el resultado en Indexación > «No se ha encontrado (404)».
 - [x] Search Console (revisado 11/11): sitemap leído el 11/11 con las 17 páginas, sin errores. Indexadas la portada, `/locales/`, `/eventos/`, `/traviesa/`, las 6 páginas de local en español, `/en/` y 5 de las 6 páginas de local en inglés. Pedida la indexación de `/en/venues/green/` (la única que Google no conocía).
 - [x] Search Console (18/11): La Traviesa ya sube. Posición media 10–16/11: «la traviesa madrid» 4,6 · «restaurante la traviesa» 5,6 · «bar la traviesa madrid» 3,1 (el 11/11: 8,3 / 10,4 / 15,1).
-- [ ] Search Console: comprobar a finales de noviembre que `/en/events/` está indexada (indexación pedida el 19/11).
-- [ ] Search Console: a principios de diciembre, mirar si `/locales/green/` sube en «discotecas barrio salamanca», «discoteca en serrano», «discoteca castellana» y «discoteca juan bravo» (18/11: salía la URL antigua en posición 1–3 con 0 clics).
-- [ ] Search Console: la validación de los 404 sigue en curso (23 URLs el 18/11). La URL antigua `/green-2-0/` aún sale en búsquedas de «discoteca barrio Salamanca / Serrano / Castellana» en posición 2–4 con 0 clics; cuando Google aplique la redirección debería pasar a `/locales/green/`. Revisar a final de mes.
+- [x] Search Console: `/en/events/` indexada (comprobado 30/11).
+- [ ] Search Console: `/locales/green/` ya tiene 129 clics/semana (22–28/11, posición 4,9), casi todos por el nombre. En las búsquedas por zona sigue con 0 clics: «discotecas barrio salamanca» 3,2 · «discoteca barrio salamanca» 4,9 · «discoteca castellana» 4,2 · «discoteca en serrano» 2,0 · «discoteca juan bravo» 1,0. Volver a mirar a mediados de diciembre.
+- [ ] Search Console: la validación de los 404 sigue en curso (20 URLs el 30/11, antes 23; 11 redirecciones ya vistas, antes 7). Todas las URLs antiguas redirigen bien hoy; Google aún no las ha vuelto a rastrear (sus fechas son de antes del 10/11). `/green-2-0/#events` aún tuvo 727 impresiones y 4 clics en la semana 22–28/11 (posición 3,4). Revisar a mediados de diciembre.
 - [x] Search Console: `/en/venues/green/` ya indexada (comprobado 12/11). Ya están en Google las 17 páginas del sitemap. Los «404» que quedan son archivos del WordPress antiguo (`wp-content/…`); es normal, desaparecerán solos.
 - [x] Códigos postales: Claudio Coello 116 → 28006, Alberto Alcocer 32 → 28036 (puestos el 19/11). La calle es oficialmente «Avenida de Alberto Alcocer»: la web lo dice así desde el 19/11; conviene que Google Business coincida.
 - [x] URL del canal de WhatsApp: ya está puesta en la portada (sección Contacto).
@@ -112,7 +112,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [x] Prensa: emails enviados a Time Out Madrid, Madrid Secreto y Guía del Ocio (10/11). Si publican algo, añadir «Nos han mencionado en…».
 
 **Agencias:**
-- [ ] La Traviesa: cuando su agencia publique `traviesa.grupodospuntocero.com` con SSL, redirigir `/traviesa/` a ese subdominio y quitarlo del sitemap.
+- [ ] La Traviesa: **su agencia ya ha publicado `traviesa.grupodospuntocero.com` con SSL** (comprobado 30/11; 351 clics en la semana 22–28/11). Falta redirigir `/traviesa/` a ese subdominio, quitarlo del sitemap y cambiar los enlaces a `/traviesa/` de `_generar.py` (páginas de La Traviesa ES/EN y `/eventos/`). `/traviesa/` compite con él: 1.197 impresiones, 5 clics, posición 10.
 - [ ] Green: esperar el ZIP de su agencia y subirlo a `/green/` sin indexar.
 
 **GEO (para salir en las respuestas de IA), revisado el 18/11:**
@@ -193,3 +193,8 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Search Console: pedida la indexación de `/en/events/` (nueva), `/locales/` y `/eventos/`.
   - Versión inglesa de eventos en `/en/events/`, enlazada con hreflang, menú inglés, sitemap y `llms.txt`; preguntas de eventos con `FAQPage`.
   - Revisión diaria automática: `_revision_diaria.py` + tarea programada en la app de Claude (cada día ~9:00, correo con «todo funciona» o lo que falla). Solo corre si la app está abierta en este Mac; si estaba cerrada, se ejecuta al abrirla.
+- **30/11/2026:**
+  - Revisión de Search Console. Semana 22–28/11: 849 clics, 8.760 impresiones, CTR 9,7 %, posición media 5,4 (la propiedad incluye el subdominio de La Traviesa, que se lleva 351 clics; sin él, ~500 clics frente a 281 la semana 10–16/11).
+  - Páginas con más clics: subdominio Traviesa 351 · `/locales/la-traviesa/` 167 · `/locales/green/` 129 · `cartas/traviesa.pdf` 96 · La Chula 29 · La Peluquería 28 · portada 25 · Las Tablas 22.
+  - 19 páginas indexadas; `/en/events/` ya dentro. 404 en validación: 20 URLs.
+  - Detectado que `traviesa.grupodospuntocero.com` ya está publicado con SSL (pendiente la redirección de `/traviesa/`).
