@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Grupo 2.0 — Somos las vacaciones dentro de tu rutina">
-<meta property="og:description" content="7 locales en Madrid: restaurantes, bares y discotecas. Reserva tu evento o ven a tomar algo con nosotros.">
+<meta property="og:description" content="6 locales en Madrid: bares de copas, restaurantes y discoteca. Reserva tu evento o ven a tomar algo con nosotros.">
 <meta property="og:url" content="https://grupodospuntocero.com/">
 <meta property="og:image" content="https://grupodospuntocero.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,15 +23,14 @@
 <meta property="og:image:alt" content="Grupo 2.0 — bares de copas, restaurante y discoteca en Madrid">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Grupo 2.0 — Somos las vacaciones dentro de tu rutina">
-<meta name="twitter:description" content="7 locales en Madrid: restaurantes, bares y discotecas. Reserva tu evento o ven a tomar algo con nosotros.">
+<meta name="twitter:description" content="6 locales en Madrid: bares de copas, restaurantes y discoteca. Reserva tu evento o ven a tomar algo con nosotros.">
 <meta name="twitter:image" content="https://grupodospuntocero.com/og.jpg">
 <link rel="canonical" href="https://grupodospuntocero.com/">
 <link rel="alternate" hreflang="es" href="https://grupodospuntocero.com/">
 <link rel="alternate" hreflang="en" href="https://grupodospuntocero.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://grupodospuntocero.com/">
 <!-- Datos estructurados (Google / buscadores con IA). OJO: si cambia un horario o dirección, actualizarlo
-     también aquí (además de D{} y HORARIOS{}). Juanita no aparece mientras esté cerrada (D.juanita.closed):
-     al reabrir, añadir su bloque NightClub con su horario. -->
+     también aquí (además de D{} y HORARIOS{}). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,7 +208,7 @@
   --txt3:rgba(240,235,228,.52); --bdr:rgba(255,255,255,.06); --bdr2:rgba(255,255,255,.1);
   --fucsia:#e72f8a; --rosa:#ef89b0;
   --c-tablas:#e51d1e; --c-pequena:#3a4ba8; --c-chula:#e72f8a; --c-peluca:#1db7d9;
-  --c-traviesa:#8a7fc0; --c-juanita:#da1f87; --c-green:#4ade80;
+  --c-traviesa:#8a7fc0; --c-green:#4ade80;
   --ease:cubic-bezier(.22,1,.36,1); --easeSnap:cubic-bezier(.34,1.56,.64,1);
   --ab-op:.5; --nav-scrolled:rgba(10,9,8,.72); --nav-bdr:rgba(255,255,255,.05);
   --tag-bg:rgba(255,255,255,.06); --tag-txt:rgba(240,235,228,.7);
@@ -656,8 +655,6 @@ footer{background:var(--ft-bg);border-top:1px solid var(--bdr);padding:44px clam
 @keyframes pelWobble{0%,100%{transform:rotate(0)}20%{transform:rotate(1.8deg)}40%{transform:rotate(-1.5deg)}60%{transform:rotate(1deg)}80%{transform:rotate(-1deg)}}
 .lc[data-k="traviesa"] .lc-logo img{animation:travBreathe 6s ease-in-out infinite}
 @keyframes travBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.lc[data-k="juanita"] .lc-logo img{animation:juaDisco 5s var(--ease) infinite}
-@keyframes juaDisco{0%,100%{transform:scale(1) rotate(-1deg);filter:drop-shadow(0 0 6px rgba(218,31,135,.4))}25%{transform:scale(1.035) rotate(1.3deg);filter:drop-shadow(0 0 12px rgba(218,31,135,.6))}50%{transform:scale(1) rotate(-1deg);filter:drop-shadow(0 0 5px rgba(218,31,135,.35))}75%{transform:scale(1.025) rotate(1deg);filter:drop-shadow(0 0 10px rgba(218,31,135,.5))}}
 .lc[data-k="green"] .lc-logo img{animation:greenSway 7s ease-in-out infinite;transform-origin:50% 85%}
 @keyframes greenSway{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(2deg) translateY(-3px)}75%{transform:rotate(-1.6deg) translateY(2px)}}
 
@@ -762,7 +759,6 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <button class="rail-dot" style="--rd:#e72f8a" data-go="chula" title="La Chula 2.0" aria-label="Ir a La Chula 2.0"></button>
   <button class="rail-dot" style="--rd:#1db7d9" data-go="peluca" title="La Peluquería 2.0" aria-label="Ir a La Peluquería 2.0"></button>
   <button class="rail-dot" style="--rd:#8a7fc0" data-go="traviesa" title="La Traviesa 2.0" aria-label="Ir a La Traviesa 2.0"></button>
-  <button class="rail-dot" style="--rd:#da1f87" data-go="juanita" title="Juanita 2.0" aria-label="Ir a Juanita 2.0"></button>
   <button class="rail-dot" style="--rd:#4ade80" data-go="green" title="Green 2.0" aria-label="Ir a Green 2.0"></button>
 </nav>
 
@@ -802,7 +798,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="aurora"><div class="aurora-blob ab1"></div><div class="aurora-blob ab2"></div><div class="aurora-blob ab3"></div></div>
   <canvas id="stars"></canvas>
   <div class="hero-inner">
-    <p class="hero-label">Madrid · 7 locales · 1 familia</p>
+    <p class="hero-label">Madrid · 6 locales · 1 familia</p>
     <div class="hero-grupo">GRUPO_2.0</div>
     <h1 class="hero-slogan">
       <span class="hl-line l1"><span>SOMOS LAS</span></span>
@@ -825,8 +821,8 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
 
 <!-- TICKERS -->
 <div class="ticker hot" aria-hidden="true"><div class="ticker-track">
-  <span class="tick">Las Tablas 2.0<span class="tick-dot"></span></span><span class="tick">La Pequeña 2.0<span class="tick-dot"></span></span><span class="tick">La Chula 2.0<span class="tick-dot"></span></span><span class="tick">La Peluquería 2.0<span class="tick-dot"></span></span><span class="tick">La Traviesa 2.0<span class="tick-dot"></span></span><span class="tick">Juanita 2.0<span class="tick-dot"></span></span><span class="tick">Green 2.0<span class="tick-dot"></span></span>
-  <span class="tick">Las Tablas 2.0<span class="tick-dot"></span></span><span class="tick">La Pequeña 2.0<span class="tick-dot"></span></span><span class="tick">La Chula 2.0<span class="tick-dot"></span></span><span class="tick">La Peluquería 2.0<span class="tick-dot"></span></span><span class="tick">La Traviesa 2.0<span class="tick-dot"></span></span><span class="tick">Juanita 2.0<span class="tick-dot"></span></span><span class="tick">Green 2.0<span class="tick-dot"></span></span>
+  <span class="tick">Las Tablas 2.0<span class="tick-dot"></span></span><span class="tick">La Pequeña 2.0<span class="tick-dot"></span></span><span class="tick">La Chula 2.0<span class="tick-dot"></span></span><span class="tick">La Peluquería 2.0<span class="tick-dot"></span></span><span class="tick">La Traviesa 2.0<span class="tick-dot"></span></span><span class="tick">Green 2.0<span class="tick-dot"></span></span>
+  <span class="tick">Las Tablas 2.0<span class="tick-dot"></span></span><span class="tick">La Pequeña 2.0<span class="tick-dot"></span></span><span class="tick">La Chula 2.0<span class="tick-dot"></span></span><span class="tick">La Peluquería 2.0<span class="tick-dot"></span></span><span class="tick">La Traviesa 2.0<span class="tick-dot"></span></span><span class="tick">Green 2.0<span class="tick-dot"></span></span>
 </div></div>
 <div class="ticker" aria-hidden="true"><div class="ticker-track rev">
   <span class="tick">Somos las vacaciones dentro de tu rutina<span class="tick-dot"></span></span><span class="tick">Madrid · Grupo 2.0<span class="tick-dot"></span></span><span class="tick">Restaurantes · Bares · Discotecas<span class="tick-dot"></span></span><span class="tick">Reservas: 656 485 099<span class="tick-dot"></span></span>
@@ -851,7 +847,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="lc-inner">
     <h2 class="sr-only">Las Tablas 2.0</h2>
     <div>
-      <span class="lc-num">01 / 07 — BAR DE COPAS<span class="lc-open" data-open="tablas" hidden><span class="od"></span><span class="ot"></span></span></span>
+      <span class="lc-num">01 / 06 — BAR DE COPAS<span class="lc-open" data-open="tablas" hidden><span class="od"></span><span class="ot"></span></span></span>
       <div class="lc-logo"><img src="logos/Las Tablas-06-trans.webp" alt="Las Tablas 2.0" draggable="false"></div>
       <p class="lc-tagline">"Detrás de la cortina no nos ve la vecina. Y nos importa tres copas."</p>
       <div class="lc-tag-row"><span class="lc-tag">Jue–Sáb · 20:00–02:00</span><span class="lc-tag">C/ General Oraá, 26</span></div>
@@ -871,7 +867,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="lc-inner">
     <h2 class="sr-only">La Pequeña 2.0</h2>
     <div>
-      <span class="lc-num">02 / 07 — BAR DE COPAS<span class="lc-open" data-open="pequeña" hidden><span class="od"></span><span class="ot"></span></span></span>
+      <span class="lc-num">02 / 06 — BAR DE COPAS<span class="lc-open" data-open="pequeña" hidden><span class="od"></span><span class="ot"></span></span></span>
       <div class="lc-logo"><img src="logos/La pequeña_Mesa de trabajo 1-trans.webp" alt="La Pequeña 2.0" draggable="false"></div>
       <p class="lc-tagline">"Tan de barrio que hasta el camarero sabe lo que vas a pedir."</p>
       <div class="lc-tag-row"><span class="lc-tag">Jue–Sáb · 20:00–02:00</span><span class="lc-tag">C/ General Oraá, 27</span></div>
@@ -891,7 +887,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="lc-inner">
     <h2 class="sr-only">La Chula 2.0</h2>
     <div>
-      <span class="lc-num">03 / 07 — COPAS Y NEÓN<span class="lc-open" data-open="chula" hidden><span class="od"></span><span class="ot"></span></span></span>
+      <span class="lc-num">03 / 06 — COPAS Y NEÓN<span class="lc-open" data-open="chula" hidden><span class="od"></span><span class="ot"></span></span></span>
       <div class="lc-logo"><img src="logos/La Chula_Mesa de trabajo 1-trans.webp" alt="La Chula 2.0" draggable="false"></div>
       <p class="lc-tagline">"Noches de neón, chupito de tregua y besos con lengua."</p>
       <div class="lc-tag-row"><span class="lc-tag">J 20–03 · V–S 20–03:30</span><span class="lc-tag">C/ Claudio Coello, 116</span></div>
@@ -911,7 +907,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="lc-inner">
     <h2 class="sr-only">La Peluquería 2.0</h2>
     <div>
-      <span class="lc-num">04 / 07 — BAR DE COPAS<span class="lc-open" data-open="peluca" hidden><span class="od"></span><span class="ot"></span></span></span>
+      <span class="lc-num">04 / 06 — BAR DE COPAS<span class="lc-open" data-open="peluca" hidden><span class="od"></span><span class="ot"></span></span></span>
       <div class="lc-logo"><img src="logos/La Peluquería-04-trans.webp" alt="La Peluquería 2.0" draggable="false"></div>
       <p class="lc-tagline">"¿Nos volamos la peluca? Mientras nos quede pelo, aquí seguimos."</p>
       <div class="lc-tag-row"><span class="lc-tag">Jue–Sáb · 20:00–02:00</span><span class="lc-tag">Av. Alberto Alcocer, 32</span></div>
@@ -931,7 +927,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="lc-inner">
     <h2 class="sr-only">La Traviesa 2.0</h2>
     <div>
-      <span class="lc-num">05 / 07 — RESTAURANTE<span class="lc-open" data-open="traviesa" hidden><span class="od"></span><span class="ot"></span></span></span>
+      <span class="lc-num">05 / 06 — RESTAURANTE<span class="lc-open" data-open="traviesa" hidden><span class="od"></span><span class="ot"></span></span></span>
       <div class="lc-logo"><img src="logos/La traviesa_Mesa de trabajo 1-trans.webp" alt="La Traviesa 2.0" draggable="false"></div>
       <p class="lc-tagline">"La glotona de la familia. Come, bebe, y repite."</p>
       <div class="lc-tag-row"><span class="lc-tag">L–X 08–17 · J–V 08–01 · S 18–01</span><span class="lc-tag">C/ López de Hoyos, 7</span></div>
@@ -945,33 +941,13 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   </div>
 </article>
 
-<!-- 06 JUANITA -->
-<article class="lc alt" id="sec-juanita" data-k="juanita" style="--lc:#da1f87;--lcr:218,31,135" role="button" tabindex="0" aria-label="Juanita 2.0 — Ver detalles" onclick="openM('juanita')" onkeydown="if(event.key==='Enter')openM('juanita')">
-  <div class="lc-marq" aria-hidden="true"><div class="lc-marq-in"><span>Juanita 2.0</span><span>Juanita 2.0</span><span>Juanita 2.0</span></div></div>
-  <div class="lc-inner">
-    <h2 class="sr-only">Juanita 2.0</h2>
-    <div>
-      <span class="lc-num">06 / 07 — DISCOTECA<span class="lc-open" data-open="juanita" hidden><span class="od"></span><span class="ot"></span></span></span>
-      <div class="lc-logo"><img src="logos/Juanita-04-trans.webp" alt="Juanita 2.0" draggable="false"></div>
-      <p class="lc-tagline">"¿Te vas de rositas? Nadie sale de Juanita de rositas."</p>
-      <div class="lc-tag-row"><span class="lc-tag">Cerrado temporalmente</span><span class="lc-tag">Av. Alberto Alcocer, 33</span></div>
-      <span class="lc-cta">Ver local<span class="lc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
-    </div>
-    <div class="lc-photos" aria-hidden="true">
-      <div class="lph"><img src="fotos/Juanita/1.webp" alt="Juanita 2.0 — local de Grupo 2.0 en Madrid" loading="lazy"></div>
-      <div class="lph"><img src="fotos/Juanita/2.webp" alt="Juanita 2.0 — local de Grupo 2.0 en Madrid" loading="lazy"></div>
-      <div class="lph"><img src="fotos/Juanita/3.webp" alt="Juanita 2.0 — local de Grupo 2.0 en Madrid" loading="lazy"></div>
-    </div>
-  </div>
-</article>
-
-<!-- 07 GREEN -->
-<article class="lc" id="sec-green" data-k="green" style="--lc:#4ade80;--lcr:74,222,128" role="button" tabindex="0" aria-label="Green 2.0 — Ver detalles" onclick="openM('green')" onkeydown="if(event.key==='Enter')openM('green')">
+<!-- 06 GREEN -->
+<article class="lc alt" id="sec-green" data-k="green" style="--lc:#4ade80;--lcr:74,222,128" role="button" tabindex="0" aria-label="Green 2.0 — Ver detalles" onclick="openM('green')" onkeydown="if(event.key==='Enter')openM('green')">
   <div class="lc-marq" aria-hidden="true"><div class="lc-marq-in"><span>Green 2.0</span><span>Green 2.0</span><span>Green 2.0</span></div></div>
   <div class="lc-inner">
     <h2 class="sr-only">Green 2.0</h2>
     <div>
-      <span class="lc-num">07 / 07 — RESTAURANTE · BAR · DISCOTECA<span class="lc-open" data-open="green" hidden><span class="od"></span><span class="ot"></span></span></span>
+      <span class="lc-num">06 / 06 — RESTAURANTE · BAR · DISCOTECA<span class="lc-open" data-open="green" hidden><span class="od"></span><span class="ot"></span></span></span>
       <div class="lc-logo"><img src="logos/Green 2.0-trans.webp" alt="Green 2.0" draggable="false"></div>
       <p class="lc-tagline">"Tres en uno: restaurante, bar y discoteca. Como la navaja suiza, pero con más alcohol."</p>
       <div class="lc-tag-row"><span class="lc-tag">L–X 08–22 · J–V 08–06 · S 18–06</span><span class="lc-tag">P.º de la Castellana, 40 bis</span></div>
@@ -1115,7 +1091,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   <div class="ft-top">
     <div class="ft-logo">GRUPO_2.0</div>
     <div class="ft-locs">
-      <a href="/locales/">Todos los locales</a><a href="/locales/las-tablas/">Las Tablas 2.0</a><a href="/locales/la-pequena/">La Pequeña 2.0</a><a href="/locales/la-chula/">La Chula 2.0</a><a href="/locales/la-peluqueria/">La Peluquería 2.0</a><a href="/locales/la-traviesa/">La Traviesa 2.0</a><a onclick="openM('juanita')">Juanita 2.0</a><a href="/locales/green/">Green 2.0</a><a href="/eventos/">Eventos</a><a href="/en/" hreflang="en" lang="en">English</a>
+      <a href="/locales/">Todos los locales</a><a href="/locales/las-tablas/">Las Tablas 2.0</a><a href="/locales/la-pequena/">La Pequeña 2.0</a><a href="/locales/la-chula/">La Chula 2.0</a><a href="/locales/la-peluqueria/">La Peluquería 2.0</a><a href="/locales/la-traviesa/">La Traviesa 2.0</a><a href="/locales/green/">Green 2.0</a><a href="/eventos/">Eventos</a><a href="/en/" hreflang="en" lang="en">English</a>
     </div>
   </div>
   <div class="ft-bot">
@@ -1207,7 +1183,6 @@ const D={
   chula:{logo:'<img src="logos/La Chula_Mesa de trabajo 1-trans.webp" alt="La Chula 2.0" style="height:60px;width:auto">',photos:['fotos/la chula/1.webp','fotos/la chula/2.webp','fotos/la chula/3.webp','fotos/la chula/4.webp'],tagline:'"Noches de neón, chupito de tregua y besos con lengua."',dir:'C/ Claudio Coello, 116, Madrid',hor:'J 20:00–03:00h<br>V–S 20:00–03:30h',wa:'https://wa.me/34656485099?text=Quiero%20reservar%20en%20La%20Chula%202.0',maps:'https://maps.google.com/?q=C+Claudio+Coello+116+Madrid',ig:'https://www.instagram.com/lachula2.0',color:'#e72f8a'},
   peluca:{logo:'<img src="logos/La Peluquería-04-trans.webp" alt="La Peluquería 2.0" style="height:60px;width:auto">',photos:['fotos/la peluqueria/1.webp','fotos/la peluqueria/2.webp','fotos/la peluqueria/3.webp','fotos/la peluqueria/4.webp'],tagline:'"¿Nos volamos la peluca? Mientras nos quede pelo, aquí seguimos."',dir:'C/ Alberto Alcocer, 32, Madrid',hor:'Jue–Sáb · 20:00–02:00h',wa:'https://wa.me/34656485099?text=Quiero%20reservar%20en%20La%20Peluquer%C3%ADa%202.0',maps:'https://maps.google.com/?q=C+Alberto+Alcocer+32+Madrid',ig:'https://www.instagram.com/lapeluqueria_2.0',color:'#1db7d9'},
   traviesa:{logo:'<img src="logos/La traviesa_Mesa de trabajo 1-trans.webp" alt="La Traviesa 2.0" style="height:60px;width:auto">',photos:['fotos/la traviesa/1.webp','fotos/la traviesa/2.webp','fotos/la traviesa/3.webp','fotos/la traviesa/4.webp'],tagline:'"La glotona de la familia. Come, bebe, y repite."',dir:'C/ López de Hoyos, 7, Madrid',hor:'L–X 08–17h · J–V 08–01h<br>S 18:00–01:00h',wa:'https://wa.me/34656485099?text=Quiero%20reservar%20en%20La%20Traviesa%202.0',maps:'https://maps.google.com/?q=C+Lopez+de+Hoyos+7+Madrid',ig:'https://www.instagram.com/latraviesa_2.0',color:'#8a7fc0'},
-  juanita:{logo:'<img src="logos/Juanita-04-trans.webp" alt="Juanita 2.0" style="height:60px;width:auto">',photos:['fotos/Juanita/1.webp','fotos/Juanita/2.webp','fotos/Juanita/3.webp','fotos/Juanita/4.webp'],tagline:'"¿Te vas de rositas? Nadie sale de Juanita de rositas."',dir:'C/ Alberto Alcocer, 33, Madrid',hor:'Mié / Vie / Sáb · 00:00–06:00h',wa:'https://wa.me/34656485099?text=Quiero%20reservar%20en%20Juanita%202.0',maps:'https://maps.google.com/?q=C+Alberto+Alcocer+33+Madrid',ig:'https://www.instagram.com/juanita2.0',color:'#da1f87'},
   green:{logo:'<img src="logos/Green 2.0-trans.webp" alt="Green 2.0" style="height:60px;width:auto">',photos:['fotos/green/1.webp','fotos/green/2.webp','fotos/green/3.webp','fotos/green/4.webp'],tagline:'"Tres en uno: restaurante, bar y discoteca. Como la navaja suiza, pero con más alcohol."',dir:'P.º de la Castellana, 40 bis, Madrid',hor:'L–X 08–22h · J–V 08–06h<br>S 18:00–06:00h',wa:'https://wa.me/34656485099?text=Quiero%20reservar%20en%20Green%202.0',maps:'https://maps.google.com/?q=Paseo+de+la+Castellana+40+bis+Madrid',ig:'https://www.instagram.com/green.madrid_2.0',color:'#4ade80'}
 };
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1462,17 +1437,13 @@ if(!reduceMotion&&matchMedia('(hover:hover)').matches){
 
 /* ════════════ ABIERTO AHORA (en vivo) ════════════ */
 /* intervalos: d = días (0=Dom..6=Sáb), s/e en horas; e>24 = madrugada del día siguiente */
-/* Juanita cerrada temporalmente (nov 2026): se muestra con aviso y sin reservas/entradas.
-   Para reabrir: borrar esta línea, restaurar su horario en HORARIOS y la etiqueta de la tarjeta (Mié / Vie / Sáb · 00:00–06:00)
-   y, si hay entradas, poner en D.juanita.fv el enlace del evento en Fourvenues */
-D.juanita.closed=true;
+/* Para cerrar un local temporalmente: D.<local>.closed=true (se muestra con aviso, sin reservas ni entradas) y HORARIOS.<local>=[] */
 const HORARIOS={
   tablas:[{d:[4,5,6],s:20,e:26}],
   pequeña:[{d:[4,5,6],s:20,e:26}],
   chula:[{d:[4],s:20,e:27},{d:[5,6],s:20,e:27.5}],
   peluca:[{d:[4,5,6],s:20,e:26}],
   traviesa:[{d:[1,2,3],s:8,e:17},{d:[4,5],s:8,e:25},{d:[6],s:18,e:25}],
-  juanita:[], /* cerrado temporalmente (nov 2026). Antes: [{d:[3,5,6],s:24,e:30}] — ver D.juanita.closed */
   green:[{d:[1,2,3],s:8,e:22},{d:[4,5],s:8,e:30},{d:[6],s:18,e:30}]
 };
 function isOpen(key){
@@ -1484,7 +1455,7 @@ function isOpen(key){
     (iv.d.includes(prev)&&iv.e>24&&h<iv.e-24)
   );
 }
-const NOMBRES={tablas:'Las Tablas 2.0',pequeña:'La Pequeña 2.0',chula:'La Chula 2.0',peluca:'La Peluquería 2.0',traviesa:'La Traviesa 2.0',juanita:'Juanita 2.0',green:'Green 2.0'};
+const NOMBRES={tablas:'Las Tablas 2.0',pequeña:'La Pequeña 2.0',chula:'La Chula 2.0',peluca:'La Peluquería 2.0',traviesa:'La Traviesa 2.0',green:'Green 2.0'};
 function rgbOf(key){const c=(D[key].color||'#4ade80').replace('#','');return [0,2,4].map(i=>parseInt(c.substr(i,2),16)).join(',')}
 function refreshOpen(){
   document.querySelectorAll('.lc-open').forEach(b=>{
@@ -1562,7 +1533,7 @@ D.traviesa.bk='https://bookings.agorapos.com/reservas/widget/2169/calendar/82fc0
 /* ════════════ KOMVO — reservas de eventos por local ════════════ */
 const KV_BASE='https://grupodospuntocero.komvoapp.com';
 const KV_ALL=KV_BASE+'/restaurantes';
-const KV_SLUG={tablas:'las-tablas-20',pequeña:'la-pequena-20',chula:'la-chula-20',peluca:'la-peluqueria-20',traviesa:'la-traviesa-20',juanita:'juanita-20',green:'green-20'};
+const KV_SLUG={tablas:'las-tablas-20',pequeña:'la-pequena-20',chula:'la-chula-20',peluca:'la-peluqueria-20',traviesa:'la-traviesa-20',green:'green-20'};
 Object.keys(KV_SLUG).forEach(k=>{if(D[k])D[k].kv=KV_BASE+'/if/restaurantes/'+KV_SLUG[k]});
 function openKv(url,name){
   const kv=document.getElementById('kv'),f=document.getElementById('kv-frame');
@@ -1644,7 +1615,7 @@ aviso:`<h3>Aviso legal</h3>
 <h4>Titular del sitio web</h4>
 <p>Operaciones Punto Cero S.L. · CIF: B72781917 · Domicilio: C/ Azalea 1, edificio A, 1ª planta, 28109 Alcobendas (Madrid) · Email: marketing@grupodospuntocero.com · Tel: 656 485 099</p>
 <h4>Objeto</h4>
-<p>Este sitio web tiene carácter informativo sobre los locales del grupo (Las Tablas 2.0, La Pequeña 2.0, La Chula 2.0, La Peluquería 2.0, La Traviesa 2.0, Juanita 2.0 y Green 2.0) y facilita la reserva a través de canales externos (WhatsApp, Fourvenues).</p>
+<p>Este sitio web tiene carácter informativo sobre los locales del grupo (Las Tablas 2.0, La Pequeña 2.0, La Chula 2.0, La Peluquería 2.0, La Traviesa 2.0 y Green 2.0) y facilita la reserva a través de canales externos (WhatsApp, Fourvenues).</p>
 <h4>Propiedad intelectual</h4>
 <p>Los logotipos, imágenes y contenidos de este sitio son titularidad del grupo o cuentan con autorización de uso. Queda prohibida su reproducción sin consentimiento.</p>`,
 privacidad:`<h3>Política de privacidad</h3>

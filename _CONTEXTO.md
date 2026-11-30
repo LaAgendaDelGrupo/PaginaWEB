@@ -47,7 +47,6 @@ Web pública de **Grupo 2.0** (bares de copas, restaurante y discoteca en Madrid
 | La Chula 2.0 | C/ Claudio Coello, 116 (28006) | Bar de copas | J 20:00–03:00 · V–S 20:00–03:30 |
 | La Peluquería 2.0 | Av. de Alberto Alcocer, 32 (28036) | Bar de copas | J–S 20:00–02:00 |
 | La Traviesa 2.0 | C/ López de Hoyos, 7 | Restaurante y bar | L–X 08–17 · J–V 08–01 · S 18–01 · D cerrado |
-| Juanita 2.0 | Av. de Alberto Alcocer, 33 | Discoteca | **Cerrada temporalmente** (sin página propia) |
 | Green 2.0 | P.º de la Castellana, 40 bis | Restaurante, bar y discoteca | L–X 08–22 · J–V 08–06 · S 18–06 |
 
 **Si cambia un horario o una dirección, hay que actualizarlo en cuatro sitios:**
@@ -111,6 +110,11 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [x] Datos fiscales del aviso legal: ya están en la portada (Aviso legal y Privacidad).
 - [x] Prensa: emails enviados a Time Out Madrid, Madrid Secreto y Guía del Ocio (10/11). Si publican algo, añadir «Nos han mencionado en…».
 
+**Juanita 2.0 (fuera del grupo desde el 30/11/2026):**
+- [ ] Google Business: la ficha de Juanita aún enlaza a la portada. Pasar la propiedad al nuevo dueño (o quitarse como administrador) y borrar antes el enlace a nuestra web. No marcarla «cerrada permanentemente» si el local sigue abierto con otro nombre: decidirlo con el nuevo dueño.
+- [ ] Otras cuentas a su nombre: Instagram de Juanita, Fourvenues y cualquier otra que apunte a Grupo 2.0.
+- [ ] Search Console, en enero: comprobar que `/juanita-2-0/` (redirige a la portada) deja de salir.
+
 **Agencias:**
 - [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
 - [ ] Search Console, mediados de diciembre: comprobar que `/traviesa/` sale como «Página con redirección» y deja de competir con el subdominio (el 30/11: 1.197 impresiones, 5 clics, posición 10).
@@ -120,7 +124,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [ ] Google Business de cada local: rango de precio por persona, descripción, atributos («bueno para grupos», «música», «reservas») y contestar reseñas. Es de donde la IA de Google saca horarios y precios.
 - [x] Datos dados el 19/11: copa 8 € de media en los bares, 20 € por persona en La Traviesa y Green, música comercial en todos, grupo nacido en 2020. Puesto en el bloque «En resumen» de cada página de local (ES/EN), `priceRange` de cada local, `foundingDate` en la portada, una pregunta de precios en `/locales/` y «Datos rápidos» en `llms.txt`. Si cambian, se tocan `FUNDADO`, `PRECIO_COPA`, `PRECIO_PERSONA` y `MUSICA` en `_generar.py` y los `priceRange` de `index.html`.
 - [ ] Presencia fuera de la web: Privateaser, Tripadvisor, listas tipo Time Out / DiscoMadrid, prensa. La IA de Google cita esas fuentes en «bares de copas barrio de Salamanca» y «discoteca barrio de Salamanca».
-- [ ] La IA de Google, al buscar «qué es Grupo 2.0», aún nombra Juanita como local abierto (el año 2020 es correcto). `llms.txt` ya dice que está cerrada temporalmente.
+- [ ] La IA de Google, al buscar «qué es Grupo 2.0», aún nombra Juanita como local abierto (el año 2020 es correcto). Desde el 30/11 `llms.txt` dice que Juanita ya no forma parte del grupo. Volver a mirar en enero.
 
 **Ideas propuestas, sin hacer:**
 - Página de Nochevieja de Green (falta confirmar fiesta y precios en Fourvenues).
@@ -200,3 +204,4 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - 19 páginas indexadas; `/en/events/` ya dentro. 404 en validación: 20 URLs.
   - `traviesa.grupodospuntocero.com` ya está publicado con SSL por su agencia. `/traviesa/` redirige ahora al subdominio (entrada en `REDIRECCIONES`), fuera del sitemap, y los enlaces de la web y `llms.txt` apuntan allí.
   - `pagina_redireccion()` admite destinos con dominio completo y conserva los parámetros de la URL (`?utm_…`).
+  - **Juanita 2.0 deja el grupo (30/11).** Quitada de la portada: tarjeta, punto del menú lateral, cinta de nombres, pie, ficha (`D`), `HORARIOS`, `NOMBRES`, `KV_SLUG`, aviso legal y estilos. Portada con «6 locales» (numeración 01–06 / 06; Green pasa a diseño `alt` para seguir alternando). Borradas sus fotos y su logo. `llms.txt` dice que ya no forma parte del grupo. La redirección `/juanita-2-0/` → portada se mantiene. El mecanismo `D.<local>.closed` sigue disponible para otros cierres temporales.
