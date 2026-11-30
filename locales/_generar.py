@@ -128,10 +128,10 @@ LOCALES = [
       'En La Traviesa se viene a comer bien sin complicarse: cocina de producto para picar o compartir, con gildas, montaditos, tapas y raciones, principales y postres caseros, y una carta de vinos de Rioja, Ribera, Rueda, Valdeorras y Rías Baixas. Entre semana es el sitio de las comidas de trabajo de la zona; los jueves y viernes, el de la cena que se alarga en copas.',
       'De lunes a miércoles estamos de 8:00 a 17:00; jueves y viernes de 8:00 a 1:00; y los sábados de 18:00 a 1:00. Los domingos descansamos. Consulta la carta de comida y vinos y reserva mesa online en un minuto.',
     ],
-    planes=['Desayunos y comidas de trabajo entre semana', 'Tapas, cenas y copas de jueves a sábado', 'Comidas y cenas de empresa: mira nuestros <a href="/traviesa/">menús de Navidad</a>'],
+    planes=['Desayunos y comidas de trabajo entre semana', 'Tapas, cenas y copas de jueves a sábado', 'Comidas y cenas de empresa: mira nuestros <a href="https://traviesa.grupodospuntocero.com/">menús de Navidad</a>'],
     extra_faq=[('¿Qué se come en La Traviesa 2.0?', 'Cocina de producto para picar, compartir o sentarse en serio: gildas y montaditos por unidad, tapas, huerta, principales y postres caseros. La carta completa, con precios y alérgenos, está en esta misma página.'),
-               ('¿Es un buen sitio para una comida de trabajo o una cena de empresa?', 'Sí. Estamos en López de Hoyos, 7, a un paso de la Castellana, y abrimos desde las 8:00 de lunes a viernes. Para grupos y empresas tenemos <a href="/traviesa/">menús de Navidad</a> con bebida incluida, y <a href="/eventos/">más planes de grupo</a> el resto del año.'),
-               ('¿Tenéis menús para grupos y empresas?', 'Sí. Para Navidad tenemos menús de grupo con bebida incluida; los tienes en <a href="/traviesa/">grupodospuntocero.com/traviesa</a>. Para otras fechas, escríbenos por WhatsApp.'),
+               ('¿Es un buen sitio para una comida de trabajo o una cena de empresa?', 'Sí. Estamos en López de Hoyos, 7, a un paso de la Castellana, y abrimos desde las 8:00 de lunes a viernes. Para grupos y empresas tenemos <a href="https://traviesa.grupodospuntocero.com/">menús de Navidad</a> con bebida incluida, y <a href="/eventos/">más planes de grupo</a> el resto del año.'),
+               ('¿Tenéis menús para grupos y empresas?', 'Sí. Para Navidad tenemos menús de grupo con bebida incluida; los tienes en <a href="https://traviesa.grupodospuntocero.com/">traviesa.grupodospuntocero.com</a>. Para otras fechas, escríbenos por WhatsApp.'),
                ('¿Abrís los domingos?', 'No, los domingos La Traviesa 2.0 está cerrada.')],
     otros_cerca=['green'],
   ),
@@ -318,10 +318,10 @@ EN = {
       'At La Traviesa you come to eat well without fuss: produce-driven tapas and dishes to share, from gildas and montaditos to mains and homemade desserts, with a wine list from Rioja, Ribera, Rueda, Valdeorras and Rías Baixas. On weekdays it’s the local spot for business lunches; on Thursdays and Fridays, for the dinner that turns into drinks.',
       'Monday to Wednesday we’re open 8am to 5pm; Thursday and Friday 8am to 1am; and Saturdays 6pm to 1am. Sundays we rest. Check the food and wine menu below and book a table online in a minute.',
     ],
-    planes=['Breakfast and business lunches on weekdays', 'Tapas, dinner and drinks Thursday to Saturday', 'Company lunches and dinners: see our <a href="/traviesa/" hreflang="es">Christmas menus</a> (in Spanish)'],
+    planes=['Breakfast and business lunches on weekdays', 'Tapas, dinner and drinks Thursday to Saturday', 'Company lunches and dinners: see our <a href="https://traviesa.grupodospuntocero.com/" hreflang="es">Christmas menus</a> (in Spanish)'],
     extra_faq=[('What kind of food does La Traviesa 2.0 serve?', 'Produce-driven Spanish cooking to nibble, share or sit down properly: gildas and montaditos by the piece, tapas, vegetables, mains and homemade desserts. The full menu, with prices and allergens, is on this page.'),
-               ('Is it a good place for a business lunch or a company dinner?', 'Yes. We’re at López de Hoyos, 7, a stone’s throw from the Castellana, and open from 8am Monday to Friday. For groups and companies we have <a href="/traviesa/" hreflang="es">Christmas menus</a> (in Spanish) with drinks included.'),
-               ('Do you have group and company menus?', 'Yes. For Christmas we have group menus with drinks included, from €45 to €65 per person: see them at <a href="/traviesa/" hreflang="es">grupodospuntocero.com/traviesa</a> (in Spanish). For other dates, message us on WhatsApp.'),
+               ('Is it a good place for a business lunch or a company dinner?', 'Yes. We’re at López de Hoyos, 7, a stone’s throw from the Castellana, and open from 8am Monday to Friday. For groups and companies we have <a href="https://traviesa.grupodospuntocero.com/" hreflang="es">Christmas menus</a> (in Spanish) with drinks included.'),
+               ('Do you have group and company menus?', 'Yes. For Christmas we have group menus with drinks included, from €45 to €65 per person: see them at <a href="https://traviesa.grupodospuntocero.com/" hreflang="es">traviesa.grupodospuntocero.com</a> (in Spanish). For other dates, message us on WhatsApp.'),
                ('Are you open on Sundays?', 'No, La Traviesa 2.0 is closed on Sundays.')],
   ),
   'green': dict(
@@ -1252,14 +1252,14 @@ EVENTOS_LOCALES = {
 EVENTOS_FAQ = {
   'es': [
     ('¿Cómo reservo un evento en Grupo 2.0?', 'Puedes reservarlo online con el botón «Reservar evento online», escribirnos por WhatsApp al 656 48 50 99 o mandar un email a <a href="mailto:hola@grupodospuntocero.com">hola@grupodospuntocero.com</a> con la fecha, el número de personas y el tipo de plan.'),
-    ('¿Tenéis menús cerrados para cenas de empresa?', 'Sí. En La Traviesa 2.0 hay menús de Navidad para grupos de 45 € a 65 € por persona con bebida incluida, y un formato cóctel para grupos grandes. Los tienes en <a href="/traviesa/">grupodospuntocero.com/traviesa</a>. Para otras fechas preparamos la propuesta a medida.'),
+    ('¿Tenéis menús cerrados para cenas de empresa?', 'Sí. En La Traviesa 2.0 hay menús de Navidad para grupos de 45 € a 65 € por persona con bebida incluida, y un formato cóctel para grupos grandes. Los tienes en <a href="https://traviesa.grupodospuntocero.com/">traviesa.grupodospuntocero.com</a>. Para otras fechas preparamos la propuesta a medida.'),
     ('¿Con cuánta antelación tengo que reservar?', 'Cuanto antes, mejor, sobre todo en diciembre y para viernes y sábados, que es cuando más se llenan los locales. Escríbenos aunque aún no tengas el número exacto de personas.'),
     ('¿Se puede cenar y seguir la fiesta en el mismo sitio?', 'Sí: en Green 2.0 (Paseo de la Castellana, 40 bis) puedes cenar y quedarte en la discoteca hasta las 6:00 de jueves a sábado.'),
     ('¿Se puede reservar un local entero?', 'Depende del local, la fecha y el tamaño del grupo. Cuéntanos tu plan y te decimos qué opciones hay.'),
   ],
   'en': [
     ('How do I book an event with Grupo 2.0?', 'Book online with the “Book an event online” button, message us on WhatsApp at +34 656 48 50 99 or email <a href="mailto:hola@grupodospuntocero.com">hola@grupodospuntocero.com</a> with the date, the number of people and the kind of plan. You can write to us in English.'),
-    ('Do you have set menus for company dinners?', 'Yes. La Traviesa 2.0 has Christmas group menus from €45 to €65 per person with drinks included, plus a cocktail-style option for large groups. They’re at <a href="/traviesa/" hreflang="es">grupodospuntocero.com/traviesa</a> (in Spanish). For other dates we put together a tailored proposal.'),
+    ('Do you have set menus for company dinners?', 'Yes. La Traviesa 2.0 has Christmas group menus from €45 to €65 per person with drinks included, plus a cocktail-style option for large groups. They’re at <a href="https://traviesa.grupodospuntocero.com/" hreflang="es">traviesa.grupodospuntocero.com</a> (in Spanish). For other dates we put together a tailored proposal.'),
     ('How far in advance should I book?', 'The sooner the better, especially in December and on Fridays and Saturdays, when the venues fill up most. Get in touch even if you don’t know the exact headcount yet.'),
     ('Can we have dinner and keep partying in the same place?', 'Yes: at Green 2.0 (Paseo de la Castellana, 40 bis) you can have dinner and stay on in the nightclub until 6am, Thursday to Saturday.'),
     ('Can I book out a whole venue?', 'It depends on the venue, the date and the size of your group. Tell us your plan and we’ll let you know the options.'),
@@ -1410,7 +1410,7 @@ def pagina_eventos(lang='es'):
       <h2 id="h-navidad">{e['nav_h']}</h2>
       <p class="mn-intro" style="margin:18px 0 0">{esc(e['nav_p'])}</p>
       <div class="precios">{precios}</div>
-      <div class="ctas"><a class="btn btn-pri" href="/traviesa/"{trav}>{ICO['carta']} {e['ver_menus']}</a></div>
+      <div class="ctas"><a class="btn btn-pri" href="https://traviesa.grupodospuntocero.com/"{trav}>{ICO['carta']} {e['ver_menus']}</a></div>
     </div>
     <div class="lph rev"><img src="{quote('/fotos/la traviesa/2.webp')}" alt="{esc(e['comedor'])}" width="1600" height="1066" loading="lazy" decoding="async"></div>
   </div>
@@ -1789,7 +1789,7 @@ def pagina_en_home():
     <a class="btn btn-pri" href="/en/events/">{ICO['arrow']} Company dinners &amp; events</a>
     <a class="btn btn-ghost" href="{KOMVO}" target="_blank" rel="noopener">{ICO['cal']} Book an event online</a>
     <a class="btn btn-wa ghost" href="{wa_g}" target="_blank" rel="noopener">{ICO['wa']} WhatsApp</a>
-    <a class="btn btn-ghost" href="/traviesa/" hreflang="es">{ICO['carta']} Christmas menus (Spanish)</a>
+    <a class="btn btn-ghost" href="https://traviesa.grupodospuntocero.com/" hreflang="es">{ICO['carta']} Christmas menus (Spanish)</a>
   </div>
 </section>
 
@@ -1849,7 +1849,6 @@ def sitemap():
             img(f'/fotos/{l["fotos"]}/{i}.webp', f'{l["nombre"]}, {loc(l, "en")["tipo_txt"].lower()} at {l["calle"]}, Madrid') for i in (1, 2, 3, 4)))
     out += url(BASE + '/eventos/', img('/fotos/la traviesa/1.webp', 'Cenas de empresa en La Traviesa 2.0, Madrid'))
     out += url(BASE + '/en/events/', img('/fotos/la traviesa/1.webp', 'Company dinners at La Traviesa 2.0, Madrid'))
-    out += url(BASE + '/traviesa/')
     return out + '</urlset>\n'
 
 
@@ -1874,17 +1873,20 @@ REDIRECCIONES = {
   'aviso-legal': '/#aviso',
   'politica-de-privacidad': '/#privacidad',
   'politica-de-cookies': '/#cookies',
+  # Landing de Navidad de La Traviesa: desde el 30/11/2026 la publica su agencia en su subdominio.
+  'traviesa': 'https://traviesa.grupodospuntocero.com/',
 }
 
 def pagina_redireccion(destino):
-    url = BASE + destino
+    url = destino if destino.startswith('http') else BASE + destino
     canon = url.split('#')[0]
+    # El script conserva los parámetros (?utm_…) de los enlaces de campañas; el meta refresh es el respaldo sin JavaScript.
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Grupo 2.0</title>
 <link rel="canonical" href="{canon}">
 <meta http-equiv="refresh" content="0; url={destino}">
-<script>location.replace({destino!r});</script>
+<script>(function(d){{var h=d.indexOf('#'),b=h<0?d:d.slice(0,h),f=h<0?'':d.slice(h);location.replace(b+location.search+(location.hash||f));}})({destino!r});</script>
 </head><body><p>Esta página se ha movido: <a href="{destino}">{url}</a></p></body></html>
 """
 

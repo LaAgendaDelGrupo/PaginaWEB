@@ -28,7 +28,7 @@ Web pública de **Grupo 2.0** (bares de copas, restaurante y discoteca en Madrid
 | `eventos/`, `en/events/` | Cenas de empresa y eventos privados (español e inglés) | **No** (generada) |
 | `404.html`, `sitemap.xml` | Página de error y sitemap | **No** (generados) |
 | `green-2-0/`, `contacto/`, `home/`… | Redirecciones de URLs de la web antigua (WordPress), lista `REDIRECCIONES` | **No** (generadas) |
-| `traviesa/` | Landing de Navidad de La Traviesa (diseño de su agencia) | Sí |
+| `traviesa/` | Desde el 30/11/2026, redirección a `traviesa.grupodospuntocero.com` (la web de La Traviesa la publica su agencia). Conserva los `?utm_…` | **No** (generada, en `REDIRECCIONES`) |
 | `menu/` | Menú del día por QR (herramienta interna). **Oculto desde el 11/11/2026:** no se publica (`exclude` en `_config.yml`); para reactivarlo, quitar `menu` de ahí | Sí |
 | `cartas/` | Cartas originales (PDF/imagen) | Sustituir archivo |
 | `fotos/<local>/1-4.webp`, `logos/` | Imágenes | Sustituir archivo |
@@ -112,7 +112,8 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [x] Prensa: emails enviados a Time Out Madrid, Madrid Secreto y Guía del Ocio (10/11). Si publican algo, añadir «Nos han mencionado en…».
 
 **Agencias:**
-- [ ] La Traviesa: **su agencia ya ha publicado `traviesa.grupodospuntocero.com` con SSL** (comprobado 30/11; 351 clics en la semana 22–28/11). Falta redirigir `/traviesa/` a ese subdominio, quitarlo del sitemap y cambiar los enlaces a `/traviesa/` de `_generar.py` (páginas de La Traviesa ES/EN y `/eventos/`). `/traviesa/` compite con él: 1.197 impresiones, 5 clics, posición 10.
+- [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
+- [ ] Search Console, mediados de diciembre: comprobar que `/traviesa/` sale como «Página con redirección» y deja de competir con el subdominio (el 30/11: 1.197 impresiones, 5 clics, posición 10).
 - [ ] Green: esperar el ZIP de su agencia y subirlo a `/green/` sin indexar.
 
 **GEO (para salir en las respuestas de IA), revisado el 18/11:**
@@ -197,4 +198,5 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Revisión de Search Console. Semana 22–28/11: 849 clics, 8.760 impresiones, CTR 9,7 %, posición media 5,4 (la propiedad incluye el subdominio de La Traviesa, que se lleva 351 clics; sin él, ~500 clics frente a 281 la semana 10–16/11).
   - Páginas con más clics: subdominio Traviesa 351 · `/locales/la-traviesa/` 167 · `/locales/green/` 129 · `cartas/traviesa.pdf` 96 · La Chula 29 · La Peluquería 28 · portada 25 · Las Tablas 22.
   - 19 páginas indexadas; `/en/events/` ya dentro. 404 en validación: 20 URLs.
-  - Detectado que `traviesa.grupodospuntocero.com` ya está publicado con SSL (pendiente la redirección de `/traviesa/`).
+  - `traviesa.grupodospuntocero.com` ya está publicado con SSL por su agencia. `/traviesa/` redirige ahora al subdominio (entrada en `REDIRECCIONES`), fuera del sitemap, y los enlaces de la web y `llms.txt` apuntan allí.
+  - `pagina_redireccion()` admite destinos con dominio completo y conserva los parámetros de la URL (`?utm_…`).
