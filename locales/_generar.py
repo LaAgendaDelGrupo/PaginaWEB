@@ -434,7 +434,7 @@ ESTILO = {
                      rgb='29,183,217', txt_n='#4fd2ef', txt_d='#0b7590'),
     'traviesa': dict(num='05', label='RESTAURANTE', tag_hor='L–X 08–17 · J–V 08–01 · S 18–01', tag_dir='C/ López de Hoyos, 7',
                      rgb='138,127,192', txt_n='#b3a9ea', txt_d='#5b4f8a'),
-    'green':    dict(num='07', label='RESTAURANTE · BAR · DISCOTECA', tag_hor='L–X 08–22 · J–V 08–06 · S 18–06', tag_dir='P.º de la Castellana, 40 bis',
+    'green':    dict(num='06', label='RESTAURANTE · BAR · DISCOTECA', tag_hor='L–X 08–22 · J–V 08–06 · S 18–06', tag_dir='P.º de la Castellana, 40 bis',
                      rgb='74,222,128', txt_n='#4ade80', txt_d='#15803d'),
 }
 
@@ -974,7 +974,7 @@ def pagina(l, lang='es'):
     cerca = [POR_SLUG[x] for x in l['otros_cerca']]
     resto = cerca + [o for o in LOCALES if o['slug'] != s and o not in cerca]
     otros = '\n'.join(
-        f'<a class="oc rev" href="{ruta(o["slug"], lang)}" style="--oc:rgb({ESTILO[o["key"]]["rgb"]})"><span class="oc-n">{ESTILO[o["key"]]["num"]} / 07</span><b>{esc(o["nombre"])}</b><span>{esc(loc(o, lang)["tipo_txt"])} · {esc(ESTILO[o["key"]]["tag_dir"])}</span><i>{ICO["arrow"]}</i></a>'
+        f'<a class="oc rev" href="{ruta(o["slug"], lang)}" style="--oc:rgb({ESTILO[o["key"]]["rgb"]})"><span class="oc-n">{ESTILO[o["key"]]["num"]} / 06</span><b>{esc(o["nombre"])}</b><span>{esc(loc(o, lang)["tipo_txt"])} · {esc(ESTILO[o["key"]]["tag_dir"])}</span><i>{ICO["arrow"]}</i></a>'
         for o in resto)
     mob = '\n'.join(
         f'<a class="mn-link{" on" if o["slug"] == s else ""}" href="{ruta(o["slug"], lang)}" style="--oc:rgb({ESTILO[o["key"]]["rgb"]})"{" aria-current=" + chr(34) + "page" + chr(34) if o["slug"] == s else ""}><span class="mn-i">{ESTILO[o["key"]]["num"]}</span>{esc(o["nombre"])}</a>'
@@ -1050,7 +1050,7 @@ def pagina(l, lang='es'):
     <div>
       <nav class="crumbs rev" aria-label="{t['crumbs']}"><a href="{'/en/' if en else '/'}">Grupo 2.0</a> / <a href="{'/en/#venues' if en else '/locales/'}">{t['venues']}</a> / {esc(l['nombre'])}</nav>
       <div class="rev">
-        <span class="lc-num">{e['num']} / 07 — {esc(lab)}<span class="lc-open" id="estado" hidden><span class="od"></span><span class="ot"></span></span></span>
+        <span class="lc-num">{e['num']} / 06 — {esc(lab)}<span class="lc-open" id="estado" hidden><span class="od"></span><span class="ot"></span></span></span>
         <div class="lc-logo{" oscuro" if l["key"] in ("traviesa", "pequeña", "green") else ""}"><img src="{quote('/logos/' + l['logo'])}" alt="{esc(t['logo'].format(n=l['nombre']))}" width="1400" height="400"></div>
         <h1><span class="sr-only">{esc(l['nombre'])}: </span>{t['h1'].format(tipo=esc(x['tipo_txt']), calle=esc(calle_corta.split(',')[0]))}</h1>
         <p class="tagline">“{esc(x['tagline'])}”</p>
@@ -1862,7 +1862,6 @@ REDIRECCIONES = {
   'la-chula-2-0': '/locales/la-chula/',
   'la-peluqueria-2-0': '/locales/la-peluqueria/',
   'la-pequena-2-0': '/locales/la-pequena/',
-  'juanita-2-0': '/',
   'ubicaciones': '/locales/',
   'if/restaurantes': '/locales/',
   'home': '/',

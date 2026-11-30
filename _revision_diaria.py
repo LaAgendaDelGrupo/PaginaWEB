@@ -25,7 +25,7 @@ UA = 'Mozilla/5.0 (compatible; revision-diaria-web/1.0)'
 LENTO = 4.0  # segundos
 
 # Redirecciones de las URL antiguas de WordPress (deben seguir respondiendo)
-ANTIGUAS = ['/green-2-0/', '/la-traviesa-2-0/', '/la-chula-2-0/', '/juanita-2-0/',
+ANTIGUAS = ['/green-2-0/', '/la-traviesa-2-0/', '/la-chula-2-0/',
             '/quienes-somos/', '/contacto/', '/hazte-socio/']
 # Textos que tienen que aparecer (si falta, la página carga pero está rota)
 TEXTOS = {

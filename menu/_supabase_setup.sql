@@ -7,7 +7,7 @@
 
 -- 1) Tabla: un registro por local (se sobrescribe al publicar, como el papel)
 create table if not exists menus_dia (
-  local_id       text primary key,   -- 'la_pequena','las_tablas','la_chula','la_traviesa','la_peluqueria','juanita','green'
+  local_id       text primary key,   -- 'la_pequena','las_tablas','la_chula','la_traviesa','la_peluqueria','green'
   fecha_texto    text,               -- texto libre, ej: "Lunes 22 de junio"
   primero        text,
   segundo        text,
