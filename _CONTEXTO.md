@@ -28,6 +28,7 @@ Web pública de **Grupo 2.0** (bares de copas, restaurante y discoteca en Madrid
 | `eventos/`, `en/events/` | Cenas de empresa y eventos privados (español e inglés) | **No** (generada) |
 | `404.html`, `sitemap.xml` | Página de error y sitemap | **No** (generados) |
 | `green-2-0/`, `contacto/`, `home/`… | Redirecciones de URLs de la web antigua (WordPress), lista `REDIRECCIONES` | **No** (generadas) |
+| `og.jpg` | Imagen para compartir (1200×630). Dice «6 locales» desde el 30/11 (retocada; no hay archivo de origen) | Sustituir archivo |
 | `traviesa/` | Desde el 30/11/2026, redirección a `traviesa.grupodospuntocero.com` (la web de La Traviesa la publica su agencia). Conserva los `?utm_…` | **No** (generada, en `REDIRECCIONES`) |
 | `menu/` | Menú del día por QR (herramienta interna). **Oculto desde el 11/11/2026:** no se publica (`exclude` en `_config.yml`); para reactivarlo, quitar `menu` de ahí | Sí |
 | `cartas/` | Cartas originales (PDF/imagen) | Sustituir archivo |
@@ -111,9 +112,10 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [x] Prensa: emails enviados a Time Out Madrid, Madrid Secreto y Guía del Ocio (10/11). Si publican algo, añadir «Nos han mencionado en…».
 
 **Juanita 2.0 (fuera del grupo desde el 30/11/2026):**
-- [ ] Google Business: la ficha de Juanita aún enlaza a la portada. Pasar la propiedad al nuevo dueño (o quitarse como administrador) y borrar antes el enlace a nuestra web. No marcarla «cerrada permanentemente» si el local sigue abierto con otro nombre: decidirlo con el nuevo dueño.
+- [x] Google Business (30/11): quitados de la ficha de Juanita la web, el teléfono y el WhatsApp del grupo (pendientes de que Google los apruebe). Revisadas las demás fichas: ninguna menciona a Juanita ni «7 locales».
+- [ ] Google Business: decidir qué se hace con la ficha de Juanita (sigue en la cuenta, «cerrado temporalmente»): pasar la propiedad al nuevo dueño o quitarla de la cuenta. Comprobar en unos días que se han aplicado los cambios pendientes.
 - [ ] Otras cuentas a su nombre: Instagram de Juanita, Fourvenues y cualquier otra que apunte a Grupo 2.0.
-- [ ] Search Console, en enero: comprobar que `/juanita-2-0/` (redirige a la portada) deja de salir.
+- [ ] Search Console, en enero: comprobar que `/juanita-2-0/` (ya da 404) deja de salir.
 
 **Agencias:**
 - [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
@@ -205,3 +207,5 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - `traviesa.grupodospuntocero.com` ya está publicado con SSL por su agencia. `/traviesa/` redirige ahora al subdominio (entrada en `REDIRECCIONES`), fuera del sitemap, y los enlaces de la web y `llms.txt` apuntan allí.
   - `pagina_redireccion()` admite destinos con dominio completo y conserva los parámetros de la URL (`?utm_…`).
   - **Juanita 2.0 deja el grupo (30/11).** Quitada de la portada: tarjeta, punto del menú lateral, cinta de nombres, pie, ficha (`D`), `HORARIOS`, `NOMBRES`, `KV_SLUG`, aviso legal y estilos. Portada con «6 locales» (numeración 01–06 / 06; Green pasa a diseño `alt` para seguir alternando). Borradas sus fotos y su logo. `llms.txt` dice que ya no forma parte del grupo. La redirección `/juanita-2-0/` → portada se mantiene. El mecanismo `D.<local>.closed` sigue disponible para otros cierres temporales.
+  - Limpieza total de Juanita (a petición): numeración 01–06 / 06 en las páginas de local (ES/EN), `og.jpg` con «6 locales», borrada la redirección `/juanita-2-0/`, quitada la mención de `llms.txt` y Juanita fuera de la herramienta del menú del día (`menu/`).
+  - Google Business: fichas repartidas en dos grupos de la cuenta. «Sin agrupar»: Green Discoteca, Green Restaurante, Juanita, La Chula, La Traviesa (y un duplicado de La Traviesa). «GRUPO 2.0»: Las Tablas, La Pequeña, La Peluquería y Bar La Cresta 2.0.
