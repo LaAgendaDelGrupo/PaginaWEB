@@ -122,7 +122,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 **Agencias:**
 - [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
 - [ ] Search Console, mediados de diciembre: comprobar que `/traviesa/` sale como «Página con redirección» y deja de competir con el subdominio (el 30/11: 1.197 impresiones, 5 clics, posición 10).
-- [ ] Green: la agencia mandó la landing el 22/12 (enlace de WeTransfer en el correo; caduca a los 7 días). Descargada (Descargas, `green-servidor.zip`) y revisada, sin publicar. Borrador de correo con las correcciones: teléfono de eventos, sin número de aforo, enlaces legales a `/#aviso`, `/#privacidad` y `/#cookies`, casillas de cookies desmarcadas, confirmación real del formulario, Google Analytics y menú del lunes. Cuando manden la corregida: actualizar nuestras políticas de cookies y privacidad, y subirla a `/green/` sin sitemap, sin enlaces y sin pasar por el generador.
+- [ ] Green: la agencia mandó la landing el 22/12 (enlace de WeTransfer en el correo; caduca a los 7 días). Descargada (Descargas, `green-servidor.zip`) y revisada, sin publicar. Correo con las correcciones enviado a la agencia el 22/12, a la espera de respuesta: teléfono de eventos, sin número de aforo, enlaces legales a `/#aviso`, `/#privacidad` y `/#cookies`, casillas de cookies desmarcadas, confirmación real del formulario, Google Analytics y menú del lunes. Cuando manden la corregida: actualizar nuestras políticas de cookies y privacidad, y subirla a `/green/` sin sitemap, sin enlaces y sin pasar por el generador.
 
 **GEO (para salir en las respuestas de IA), revisado el 18/11:**
 - [ ] Google Business de cada local: rango de precio por persona, descripción, atributos («bueno para grupos», «música», «reservas») y contestar reseñas. Es de donde la IA de Google saca horarios y precios.
@@ -134,8 +134,8 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - Los cuatro bares cierran el 24 y 31/12 y el 1/1 (confirmado).
 - Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 24/12 (12:00–19:00 y 00:00–06:00), 26/12, 31/12 (desde las 00:30), 2/1 y 5/1; horas sacadas de Fourvenues.
 - La Traviesa: 24/12 hasta las 19:00 como tarde; 25 y 26/12 cerrada; 28–31/12 abierta; 1 y 2/1 cerrada; 5/1 hasta las 17:00; 6/1 cerrada.
-- [ ] Falta confirmar: si cierran La Chula, La Peluquería y Green el 25/12 y Green el 1/1, si Green abre de día el 31/12, la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
-- [ ] Poner los mismos horarios en Google Business.
+- Horas sin confirmar: descartado por el usuario (22/12); la web se queda como está.
+- Horarios de fiestas en Google Business: descartado por el usuario (22/12), no volver a pedirlo.
 - [x] Reservas online de La Traviesa cerradas (22/12): cena del 24, 25 y 26/12, 1, 2 y 6/1. Además ya había en Ágora un cierre «Navidades» del 24/12 al 3/1 que bloquea todo, también del 28 al 31/12, cuando el local abre: decidir si se reabre.
 - [ ] Ágora deja reservar comida los sábados (13:30–15:30), pero la web dice que La Traviesa abre los sábados a las 18:00: aclarar cuál es el bueno.
 
@@ -227,3 +227,4 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Horarios de fiestas en la portada, las páginas de local ES/EN y los datos para Google (`specialOpeningHoursSpecification`), con un sistema nuevo reutilizable (`locales/_festivos.json`).
   - Recibida y revisada la landing de Green de su agencia; pendiente de sus correcciones.
   - Revisión completa de la web: 17 páginas, 117 enlaces y archivos, horarios, datos para Google, fichas y vista móvil, sin errores. Corregidos dos textos de la portada: «brunch de los domingos» (ningún local abre en domingo) y «6+ locales» → «6».
+  - Próxima sesión: ver qué contesta la agencia de Green y seguir con su landing.
