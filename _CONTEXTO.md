@@ -122,7 +122,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 **Agencias:**
 - [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
 - [ ] Search Console, mediados de diciembre: comprobar que `/traviesa/` sale como «Página con redirección» y deja de competir con el subdominio (el 30/11: 1.197 impresiones, 5 clics, posición 10).
-- [ ] Green: la agencia mandó la landing el 22/12 (enlace de WeTransfer en el correo; caduca a los 7 días). Falta descargarla, revisarla y subirla tal cual a `/green/`: sin sitemap, sin enlaces y sin pasar por el generador. Lleva Google Tag Manager y un formulario con datos personales: comprobar el aviso de cookies y actualizar las políticas de cookies y privacidad antes de publicarla.
+- [ ] Green: la agencia mandó la landing el 22/12 (enlace de WeTransfer en el correo; caduca a los 7 días). Descargada (Descargas, `green-servidor.zip`) y revisada, sin publicar. Borrador de correo con las correcciones: teléfono de eventos, sin número de aforo, enlaces legales a `/#aviso`, `/#privacidad` y `/#cookies`, casillas de cookies desmarcadas, confirmación real del formulario, Google Analytics y menú del lunes. Cuando manden la corregida: actualizar nuestras políticas de cookies y privacidad, y subirla a `/green/` sin sitemap, sin enlaces y sin pasar por el generador.
 
 **GEO (para salir en las respuestas de IA), revisado el 18/11:**
 - [ ] Google Business de cada local: rango de precio por persona, descripción, atributos («bueno para grupos», «música», «reservas») y contestar reseñas. Es de donde la IA de Google saca horarios y precios.
@@ -131,9 +131,9 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [ ] La IA de Google, al buscar «qué es Grupo 2.0», aún nombra Juanita como local abierto (el año 2020 es correcto). Desde el 30/11 `llms.txt` dice que Juanita ya no forma parte del grupo. Volver a mirar en enero.
 
 **Fiestas 2026/27 (dado el 22/12; en `locales/_festivos.json`):**
-- Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 26/12, 2/1 y 5/1.
+- Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 24, 26 y 31/12, 2/1 y 5/1.
 - La Traviesa: 24/12 hasta las 19:00 como tarde; 25 y 26/12 cerrada; 28–31/12 abierta; 1 y 2/1 cerrada; 5/1 hasta las 17:00; 6/1 cerrada.
-- [ ] Falta confirmar: si los días no nombrados (24, 31/12, 1/1…) están cerrados los bares y Green, la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
+- [ ] Falta confirmar: si los días no nombrados (24, 31/12, 1/1…) están cerrados los bares (y Green el 25/12 y el 1/1), las horas de Green el 24 y el 31/12 (en la web pone solo «Abierto»), la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
 - [ ] Poner los mismos horarios en Google Business y cerrar esos días en las reservas online de La Traviesa.
 
 **Ideas propuestas, sin hacer:**
@@ -222,4 +222,4 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - **22/12/2026:**
   - Carta de La Pequeña retirada: ya no estaba enlazada, pero el archivo `cartas/pequena.webp` seguía accesible.
   - Horarios de fiestas en la portada, las páginas de local ES/EN y los datos para Google (`specialOpeningHoursSpecification`), con un sistema nuevo reutilizable (`locales/_festivos.json`).
-  - Recibida la landing de Green de su agencia; pendiente de descargar y revisar.
+  - Recibida y revisada la landing de Green de su agencia; pendiente de sus correcciones.
