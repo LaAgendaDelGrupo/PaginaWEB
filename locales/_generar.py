@@ -520,6 +520,35 @@ def resumen(l, lang='es'):
     return f'<div class="resumen rev"><p><strong>{tit}</strong> {esc(frase)}</p><dl>{dl}</dl></div>'
 
 
+# Horarios especiales (Navidad, festivos): se cambian en locales/_festivos.json
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_festivos.json'), encoding='utf-8') as _f:
+    FESTIVOS = {k: v for k, v in json.load(_f).items() if not k.startswith('_')}
+
+
+def festivos_html(l, lang='es'):
+    """Filas de los días especiales. El navegador quita solo las fechas pasadas."""
+    import datetime
+    dias = FESTIVOS.get(l['key'])
+    if not dias:
+        return ''
+    en, filas = lang == 'en', []
+    for iso, tramo in sorted(dias.items()):
+        f = datetime.date.fromisoformat(iso)
+        cod = ORDEN[f.weekday()]
+        mes = MESES[lang][f.month - 1]
+        dia = f'{EN_DIAS[cod]} {f.day} {mes}' if en else f'{DIAS[cod][1]} {f.day} de {mes}'
+        hora = ('Open' if en else 'Abierto') if tramo is None else f'{tramo[0]} – {tramo[1]}' if tramo else T[lang]['closed']
+        filas.append(f'<tr data-f="{iso}"><td>{dia}</td><td>{hora}</td></tr>')
+    return (f'<div id="festivos"><p class="card-l" style="margin-top:22px">{"Holiday opening hours" if en else "Horario de fiestas"}</p>'
+            f'<table><tbody>\n{chr(10).join(filas)}\n      </tbody></table></div>')
+
+
+def festivos_schema(l):
+    return [{'@type': 'OpeningHoursSpecification', 'validFrom': iso, 'validThrough': iso,
+             'opens': t[0] if t else '00:00', 'closes': t[1] if t else '00:00'}
+            for iso, t in sorted(FESTIVOS.get(l['key'], {}).items()) if t is not None]
+
+
 def schema(l):
     url = f'{BASE}/locales/{l["slug"]}/'
     addr = {'@type': 'PostalAddress', 'streetAddress': l['calle'], 'addressLocality': 'Madrid',
@@ -543,6 +572,8 @@ def schema(l):
         'sameAs': [f'https://www.instagram.com/{l["ig"]}'],
         'parentOrganization': {'@id': f'{BASE}/#org'},
     }
+    if festivos_schema(l):
+        nodo['specialOpeningHoursSpecification'] = festivos_schema(l)
     if l.get('alt_nombres'):
         nodo['alternateName'] = l['alt_nombres']
     if l.get('cocina'):
@@ -986,6 +1017,7 @@ def pagina(l, lang='es'):
     marq = ''.join(f'<span>{esc(l["nombre"])}</span>' for _ in range(3))
     # horario para el badge "abierto ahora" (getDay: 0=domingo)
     js_h = json.dumps([[[(ORDEN.index(d) + 1) % 7 for d in ds], a, c] for ds, a, c in l['horario']])
+    js_f = json.dumps(FESTIVOS.get(l['key'], {}))
     return f'''<!DOCTYPE html>
 <html lang="{t['html']}">
 <head>
@@ -1081,6 +1113,7 @@ def pagina(l, lang='es'):
       <table><tbody>
 {filas}
       </tbody></table>
+      {festivos_html(l, lang)}
       <div class="mic"><b>{esc(l['calle'])}</b><span>Madrid · {esc(x['zona'])}</span></div>
       <div class="mic"><b>656 48 50 99</b><span>{t['wa_book_lbl']}</span></div>
       <a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ICO['wa']} {t['msg_us']}</a>
@@ -1149,11 +1182,18 @@ def pagina(l, lang='es'):
   var H={js_h};
   function t(s){{var p=s.split(':');return +p[0]+p[1]/60}}
   var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,prev=(d+6)%7,on=false;
-  H.forEach(function(r){{var a=t(r[1]),c=t(r[2]);if(c<=a)c+=24;
-    if(r[0].indexOf(d)>-1&&h>=a&&h<Math.min(c,24))on=true;
-    if(r[0].indexOf(prev)>-1&&c>24&&h<c-24)on=true;}});
+  /* F = días especiales (locales/_festivos.json): mandan sobre el horario normal */
+  var F={js_f};
+  function iso(x){{return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}}
+  var ay=new Date(n);ay.setDate(ay.getDate()-1);var hoy=iso(n),ayer=iso(ay);
+  function tramos(f,wd){{if(F[f])return F[f].length?[F[f]]:[];return H.filter(function(r){{return r[0].indexOf(wd)>-1}}).map(function(r){{return [r[1],r[2]]}})}}
+  function fin(r){{var a=t(r[0]),c=t(r[1]);return c<=a?c+24:c}}
+  tramos(hoy,d).forEach(function(r){{if(h>=t(r[0])&&h<Math.min(fin(r),24))on=true}});
+  tramos(ayer,prev).forEach(function(r){{if(fin(r)>24&&h<fin(r)-24)on=true}});
+  var fb=document.getElementById('festivos');
+  if(fb){{fb.querySelectorAll('tr').forEach(function(r){{if(r.dataset.f<hoy)r.remove();else if(r.dataset.f===hoy)r.className='hoy'}});if(!fb.querySelector('tr'))fb.remove()}}
   var es=document.getElementById('estado');es.hidden=false;es.classList.add(on?'si':'no');es.querySelector('.ot').textContent=on?'{t['open_now']}':'{t['closed_now']}';
-  var fila=document.querySelector('tr[data-d="'+((d+6)%7)+'"]');if(fila)fila.className='hoy';
+  var fila=document.querySelector('tr[data-d="'+((d+6)%7)+'"]');if(fila&&!(hoy in F))fila.className='hoy';
   /* apariciones */
   var io=new IntersectionObserver(function(en){{en.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('vis');io.unobserve(x.target)}}}})}},{{threshold:.12,rootMargin:'0px 0px -40px 0px'}});
   document.querySelectorAll('.rev').forEach(function(el){{io.observe(el)}});
@@ -1923,6 +1963,9 @@ if __name__ == '__main__':
     with open(os.path.join(raiz, '..', 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(sitemap())
     print('ok sitemap')
+    with open(os.path.join(raiz, '..', 'festivos.js'), 'w', encoding='utf-8') as f:
+        f.write('/* Generado por locales/_generar.py desde locales/_festivos.json: no editar a mano */\nwindow.G20_FESTIVOS=' + json.dumps(FESTIVOS, ensure_ascii=False) + ';\n')
+    print('ok festivos')
     for viejo, destino in REDIRECCIONES.items():
         d = os.path.join(raiz, '..', viejo)
         os.makedirs(d, exist_ok=True)

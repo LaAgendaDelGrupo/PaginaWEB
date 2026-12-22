@@ -1175,6 +1175,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   </div>
 </div>
 
+<script src="festivos.js"></script>
 <script>
 /* ════════════ DATA ════════════ */
 const D={
@@ -1446,14 +1447,33 @@ const HORARIOS={
   traviesa:[{d:[1,2,3],s:8,e:17},{d:[4,5],s:8,e:25},{d:[6],s:18,e:25}],
   green:[{d:[1,2,3],s:8,e:22},{d:[4,5],s:8,e:30},{d:[6],s:18,e:30}]
 };
+/* Días especiales (Navidad, festivos): vienen de festivos.js, generado desde locales/_festivos.json. Mandan sobre HORARIOS */
+const FESTIVOS=window.G20_FESTIVOS||{};
+const isoDia=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+function tramosDe(key,fecha){
+  const f=(FESTIVOS[key]||{})[isoDia(fecha)];
+  if(f){
+    if(!f.length)return [];
+    const [s,e]=f.map(t=>{const p=t.split(':');return +p[0]+p[1]/60});
+    return [{s,e:e<=s?e+24:e}];
+  }
+  return (HORARIOS[key]||[]).filter(iv=>iv.d.includes(fecha.getDay()));
+}
 function isOpen(key){
-  const ivs=HORARIOS[key];if(!ivs)return false;
-  const now=new Date(),day=now.getDay(),h=now.getHours()+now.getMinutes()/60;
-  const prev=(day+6)%7;
-  return ivs.some(iv=>
-    (iv.d.includes(day)&&h>=iv.s&&h<Math.min(iv.e,24))||
-    (iv.d.includes(prev)&&iv.e>24&&h<iv.e-24)
-  );
+  const now=new Date(),h=now.getHours()+now.getMinutes()/60,ayer=new Date(now);
+  ayer.setDate(ayer.getDate()-1);
+  return tramosDe(key,now).some(iv=>h>=iv.s&&h<Math.min(iv.e,24))||
+    tramosDe(key,ayer).some(iv=>iv.e>24&&h<iv.e-24);
+}
+function festivosTxt(key){
+  const hoy=isoDia(new Date()),F=FESTIVOS[key]||{};
+  const ds=Object.keys(F).filter(k=>k>=hoy).sort();
+  if(!ds.length)return '';
+  return '<br><b>Fiestas</b><br>'+ds.map(k=>{
+    const p=k.split('-'),f=new Date(+p[0],p[1]-1,+p[2]);
+    const dia=f.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+    return dia+' · '+(!F[k]?'abierto':F[k].length?F[k].join('–'):'cerrado');
+  }).join('<br>');
 }
 const NOMBRES={tablas:'Las Tablas 2.0',pequeña:'La Pequeña 2.0',chula:'La Chula 2.0',peluca:'La Peluquería 2.0',traviesa:'La Traviesa 2.0',green:'Green 2.0'};
 function rgbOf(key){const c=(D[key].color||'#4ade80').replace('#','');return [0,2,4].map(i=>parseInt(c.substr(i,2),16)).join(',')}
@@ -1524,11 +1544,7 @@ D.traviesa.carta='cartas/traviesa.pdf';
 /* Entradas y eventos en Fourvenues (organización «green»: solo eventos de Green) */
 D.green.fvi='https://www.fourvenues.com/iframe/green/events';
 D.traviesa.bk='https://bookings.agorapos.com/reservas/widget/2169/calendar/82fc0510ac7baef2f81df0cb3bd03bcc59e3d54e';
-/* La Pequeña es solo bar de copas desde nov 2026: carta de comida OCULTA (el archivo se conserva).
-   Para retomar el restaurante: descomentar esta línea, volver a poner la etiqueta "BAR DE BARRIO"
-   y el horario anterior → tarjeta 'L–M 08–16 · J–V 08–02 · S 18–02',
-   HORARIOS pequeña:[{d:[1,2,3],s:8,e:16},{d:[4,5],s:8,e:26},{d:[6],s:18,e:26}] */
-// D.pequeña.carta='cartas/pequena.webp';
+/* La Pequeña es solo bar de copas desde nov 2026 y no tiene carta (retirada del todo el 22/12/2026; ver _config.yml) */
 
 /* ════════════ KOMVO — reservas de eventos por local ════════════ */
 const KV_BASE='https://grupodospuntocero.komvoapp.com';
@@ -1562,7 +1578,7 @@ function openM(id){
   const gal=document.getElementById('mgallery');
   gal.innerHTML=(d.photos||[]).map((src,i)=>`<img src="${src}" alt="Foto ${i+1} del local" loading="lazy" draggable="false">`).join('');
   document.getElementById('mdir').textContent=d.dir;
-  document.getElementById('mhor').innerHTML=d.closed?'Cerrado temporalmente':d.hor;
+  document.getElementById('mhor').innerHTML=d.closed?'Cerrado temporalmente':d.hor+festivosTxt(id);
   const op=isOpen(id);
   document.getElementById('mopen').innerHTML=d.closed?'<span style="opacity:.7">● Cerrado temporalmente — volveremos pronto</span>':op?'<span style="color:#4ade80">● Abierto ahora</span>':'<span style="opacity:.55">● Cerrado — te esperamos pronto</span>';
   document.getElementById('mwa').href=d.wa;

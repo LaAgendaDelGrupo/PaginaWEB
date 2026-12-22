@@ -3,3 +3,5 @@ exclude:
   - CLAUDE.md
   # Menú del día por QR: oculto desde el 11/11/2026 (no se usa por ahora). Para volver a publicarlo, borrar esta línea.
   - menu
+  # Carta de La Pequeña: retirada el 22/12/2026 (ahora es solo bar de copas). Para volver a publicarla, borrar esta línea.
+  - cartas/pequena.webp

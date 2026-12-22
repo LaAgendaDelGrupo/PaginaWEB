@@ -1,6 +1,6 @@
 # WEB 2.0 · Contexto del proyecto
 
-> Última actualización: **30/11/2026**
+> Última actualización: **22/12/2026**
 > Este archivo sirve para seguir el proyecto desde cualquier ordenador. Se actualiza al final de cada sesión de trabajo.
 > No se publica en la web (empieza por «_»), pero **el repositorio de GitHub es público**: aquí nunca van contraseñas, tokens, PINs, claves de API ni datos privados.
 
@@ -22,6 +22,8 @@ Web pública de **Grupo 2.0** (bares de copas, restaurante y discoteca en Madrid
 | `index.html` | Portada (español) | Sí |
 | `locales/_generar.py` | **Generador** de casi todas las demás páginas | Sí: aquí se cambian textos, horarios, cartas |
 | `locales/_fechas.json` | Fecha de «Horario e información revisados el…» de cada página de local (no se publica) | **No** (lo escribe el generador) |
+| `locales/_festivos.json` | **Horarios especiales** (Navidad, festivos) por local y fecha. Tras cambiarlo, regenerar. Mandan sobre el horario normal en el «abierto ahora», la ficha de la portada, las páginas de local ES/EN y los datos para Google. Las fechas pasadas desaparecen solas | Sí |
+| `festivos.js` | Los mismos horarios especiales, para la portada | **No** (generado) |
 | `locales/<local>/` | Página de cada local (español) | **No** (generada) |
 | `locales/index.html` | Todos los locales por zona | **No** (generada) |
 | `en/`, `en/venues/<local>/` | Versión en inglés | **No** (generada) |
@@ -31,7 +33,7 @@ Web pública de **Grupo 2.0** (bares de copas, restaurante y discoteca en Madrid
 | `og.jpg` | Imagen para compartir (1200×630). Dice «6 locales» desde el 30/11 (retocada; no hay archivo de origen) | Sustituir archivo |
 | `traviesa/` | Desde el 30/11/2026, redirección a `traviesa.grupodospuntocero.com` (la web de La Traviesa la publica su agencia). Conserva los `?utm_…` | **No** (generada, en `REDIRECCIONES`) |
 | `menu/` | Menú del día por QR (herramienta interna). **Oculto desde el 11/11/2026:** no se publica (`exclude` en `_config.yml`); para reactivarlo, quitar `menu` de ahí | Sí |
-| `cartas/` | Cartas originales (PDF/imagen) | Sustituir archivo |
+| `cartas/` | Cartas originales (PDF/imagen). La de La Pequeña no se publica desde el 22/12/2026 (`exclude` en `_config.yml`) | Sustituir archivo |
 | `fotos/<local>/1-4.webp`, `logos/` | Imágenes | Sustituir archivo |
 | `_revision_diaria.py` | Revisión automática de la web (páginas, imágenes, redirecciones, HTTPS). La lanza cada día a las 9:00 la tarea programada «Revisión diaria de la web Grupo 2.0» de la app de Claude en este Mac, que manda el resultado por correo (no se publica) | Sí |
 | `robots.txt`, `llms.txt` | Instrucciones para buscadores e IA | Sí |
@@ -120,13 +122,19 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 **Agencias:**
 - [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
 - [ ] Search Console, mediados de diciembre: comprobar que `/traviesa/` sale como «Página con redirección» y deja de competir con el subdominio (el 30/11: 1.197 impresiones, 5 clics, posición 10).
-- [ ] Green: esperar el ZIP de su agencia y subirlo a `/green/` sin indexar.
+- [ ] Green: la agencia mandó la landing el 22/12 (enlace de WeTransfer en el correo; caduca a los 7 días). Falta descargarla, revisarla y subirla tal cual a `/green/`: sin sitemap, sin enlaces y sin pasar por el generador. Lleva Google Tag Manager y un formulario con datos personales: comprobar el aviso de cookies y actualizar las políticas de cookies y privacidad antes de publicarla.
 
 **GEO (para salir en las respuestas de IA), revisado el 18/11:**
 - [ ] Google Business de cada local: rango de precio por persona, descripción, atributos («bueno para grupos», «música», «reservas») y contestar reseñas. Es de donde la IA de Google saca horarios y precios.
 - [x] Datos dados el 19/11: copa 8 € de media en los bares, 20 € por persona en La Traviesa y Green, música comercial en todos, grupo nacido en 2020. Puesto en el bloque «En resumen» de cada página de local (ES/EN), `priceRange` de cada local, `foundingDate` en la portada, una pregunta de precios en `/locales/` y «Datos rápidos» en `llms.txt`. Si cambian, se tocan `FUNDADO`, `PRECIO_COPA`, `PRECIO_PERSONA` y `MUSICA` en `_generar.py` y los `priceRange` de `index.html`.
 - [ ] Presencia fuera de la web: Privateaser, Tripadvisor, listas tipo Time Out / DiscoMadrid, prensa. La IA de Google cita esas fuentes en «bares de copas barrio de Salamanca» y «discoteca barrio de Salamanca».
 - [ ] La IA de Google, al buscar «qué es Grupo 2.0», aún nombra Juanita como local abierto (el año 2020 es correcto). Desde el 30/11 `llms.txt` dice que Juanita ya no forma parte del grupo. Volver a mirar en enero.
+
+**Fiestas 2026/27 (dado el 22/12; en `locales/_festivos.json`):**
+- Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 26/12, 2/1 y 5/1.
+- La Traviesa: 24/12 hasta las 19:00 como tarde; 25 y 26/12 cerrada; 28–31/12 abierta; 1 y 2/1 cerrada; 5/1 hasta las 17:00; 6/1 cerrada.
+- [ ] Falta confirmar: si los días no nombrados (24, 31/12, 1/1…) están cerrados los bares y Green, la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
+- [ ] Poner los mismos horarios en Google Business y cerrar esos días en las reservas online de La Traviesa.
 
 **Ideas propuestas, sin hacer:**
 - Página de Nochevieja de Green (falta confirmar fiesta y precios en Fourvenues).
@@ -211,3 +219,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Google Business: fichas repartidas en dos grupos de la cuenta. «Sin agrupar»: Green Discoteca, Green Restaurante, La Chula, La Traviesa (y un duplicado de La Traviesa). «GRUPO 2.0»: Las Tablas, La Pequeña, La Peluquería y Bar La Cresta 2.0.
   - Ficha de Juanita quitada de la cuenta de Google Business (sin marcarla cerrada). Antes se le quitaron la web, el teléfono y el WhatsApp del grupo.
   - Portada: «6 razones para no volver a casa» (y contador 06), «Locales activos» 6, «Somos seis historias» y «6+ locales en Madrid» (antes decían 7).
+- **22/12/2026:**
+  - Carta de La Pequeña retirada: ya no estaba enlazada, pero el archivo `cartas/pequena.webp` seguía accesible.
+  - Horarios de fiestas en la portada, las páginas de local ES/EN y los datos para Google (`specialOpeningHoursSpecification`), con un sistema nuevo reutilizable (`locales/_festivos.json`).
+  - Recibida la landing de Green de su agencia; pendiente de descargar y revisar.
