@@ -223,3 +223,4 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Carta de La Pequeña retirada: ya no estaba enlazada, pero el archivo `cartas/pequena.webp` seguía accesible.
   - Horarios de fiestas en la portada, las páginas de local ES/EN y los datos para Google (`specialOpeningHoursSpecification`), con un sistema nuevo reutilizable (`locales/_festivos.json`).
   - Recibida y revisada la landing de Green de su agencia; pendiente de sus correcciones.
+  - Revisión completa de la web: 17 páginas, 117 enlaces y archivos, horarios, datos para Google, fichas y vista móvil, sin errores. Corregidos dos textos de la portada: «brunch de los domingos» (ningún local abre en domingo) y «6+ locales» → «6».
