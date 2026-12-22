@@ -135,7 +135,9 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 24/12 (12:00–19:00 y 00:00–06:00), 26/12, 31/12 (desde las 00:30), 2/1 y 5/1; horas sacadas de Fourvenues.
 - La Traviesa: 24/12 hasta las 19:00 como tarde; 25 y 26/12 cerrada; 28–31/12 abierta; 1 y 2/1 cerrada; 5/1 hasta las 17:00; 6/1 cerrada.
 - [ ] Falta confirmar: si cierran La Chula, La Peluquería y Green el 25/12 y Green el 1/1, si Green abre de día el 31/12, la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
-- [ ] Poner los mismos horarios en Google Business y cerrar esos días en las reservas online de La Traviesa.
+- [ ] Poner los mismos horarios en Google Business.
+- [x] Reservas online de La Traviesa cerradas (22/12): cena del 24, 25 y 26/12, 1, 2 y 6/1. Además ya había en Ágora un cierre «Navidades» del 24/12 al 3/1 que bloquea todo, también del 28 al 31/12, cuando el local abre: decidir si se reabre.
+- [ ] Ágora deja reservar comida los sábados (13:30–15:30), pero la web dice que La Traviesa abre los sábados a las 18:00: aclarar cuál es el bueno.
 
 **Ideas propuestas, sin hacer:**
 - Página de Nochevieja de Green (falta confirmar fiesta y precios en Fourvenues).
