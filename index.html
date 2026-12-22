@@ -1175,7 +1175,7 @@ body.mn-open #waf{opacity:0;pointer-events:none;transform:scale(.6)}
   </div>
 </div>
 
-<script src="festivos.js"></script>
+<script src="festivos.js?v=2"></script>
 <script>
 /* ════════════ DATA ════════════ */
 const D={
@@ -1452,18 +1452,17 @@ const FESTIVOS=window.G20_FESTIVOS||{};
 const isoDia=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 function tramosDe(key,fecha){
   const f=(FESTIVOS[key]||{})[isoDia(fecha)];
-  if(f){
-    if(!f.length)return [];
-    const [s,e]=f.map(t=>{const p=t.split(':');return +p[0]+p[1]/60});
-    return [{s,e:e<=s?e+24:e}];
-  }
+  if(f)return f.map(tr=>{
+    const [s,e]=tr.map(t=>{const p=t.split(':');return +p[0]+p[1]/60});
+    return {s,e:e<=s?e+24:e};
+  });
   return (HORARIOS[key]||[]).filter(iv=>iv.d.includes(fecha.getDay()));
 }
 function isOpen(key){
   const now=new Date(),h=now.getHours()+now.getMinutes()/60,ayer=new Date(now);
   ayer.setDate(ayer.getDate()-1);
   return tramosDe(key,now).some(iv=>h>=iv.s&&h<Math.min(iv.e,24))||
-    tramosDe(key,ayer).some(iv=>iv.e>24&&h<iv.e-24);
+    tramosDe(key,ayer).some(iv=>iv.e>24&&h<iv.e-24&&h>=iv.s-24);
 }
 function festivosTxt(key){
   const hoy=isoDia(new Date()),F=FESTIVOS[key]||{};
@@ -1472,7 +1471,7 @@ function festivosTxt(key){
   return '<br><b>Fiestas</b><br>'+ds.map(k=>{
     const p=k.split('-'),f=new Date(+p[0],p[1]-1,+p[2]);
     const dia=f.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
-    return dia+' · '+(!F[k]?'abierto':F[k].length?F[k].join('–'):'cerrado');
+    return dia+' · '+(!F[k]?'abierto':F[k].length?F[k].map(([a,c])=>a>='24'?String(a.slice(0,2)-24).padStart(2,'0')+a.slice(2)+'–'+c+' (madrugada)':a+'–'+c).join(' y '):'cerrado');
   }).join('<br>');
 }
 const NOMBRES={tablas:'Las Tablas 2.0',pequeña:'La Pequeña 2.0',chula:'La Chula 2.0',peluca:'La Peluquería 2.0',traviesa:'La Traviesa 2.0',green:'Green 2.0'};

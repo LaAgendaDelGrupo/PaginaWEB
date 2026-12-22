@@ -522,7 +522,14 @@ def resumen(l, lang='es'):
 
 # Horarios especiales (Navidad, festivos): se cambian en locales/_festivos.json
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_festivos.json'), encoding='utf-8') as _f:
-    FESTIVOS = {k: v for k, v in json.load(_f).items() if not k.startswith('_')}
+    # siempre como lista de tramos: null = abierto sin hora, [] = cerrado, [[abre, cierra], ...]
+    FESTIVOS = {k: {f: [t] if t and isinstance(t[0], str) else t for f, t in v.items()}
+                for k, v in json.load(_f).items() if not k.startswith('_')}
+
+
+def hora_24(h):
+    """24:30 (pasada la medianoche) -> 00:30"""
+    return f'{int(h[:2]) % 24:02d}{h[2:]}'
 
 
 def festivos_html(l, lang='es'):
@@ -537,16 +544,24 @@ def festivos_html(l, lang='es'):
         cod = ORDEN[f.weekday()]
         mes = MESES[lang][f.month - 1]
         dia = f'{EN_DIAS[cod]} {f.day} {mes}' if en else f'{DIAS[cod][1]} {f.day} de {mes}'
-        hora = ('Open' if en else 'Abierto') if tramo is None else f'{tramo[0]} – {tramo[1]}' if tramo else T[lang]['closed']
+        hora = ('Open' if en else 'Abierto') if tramo is None else '<br>'.join(f'{hora_24(a)} – {c}' + ((' (after midnight)' if en else ' (madrugada)') if a >= '24' else '') for a, c in tramo) if tramo else T[lang]['closed']
         filas.append(f'<tr data-f="{iso}"><td>{dia}</td><td>{hora}</td></tr>')
     return (f'<div id="festivos"><p class="card-l" style="margin-top:22px">{"Holiday opening hours" if en else "Horario de fiestas"}</p>'
             f'<table><tbody>\n{chr(10).join(filas)}\n      </tbody></table></div>')
 
 
 def festivos_schema(l):
-    return [{'@type': 'OpeningHoursSpecification', 'validFrom': iso, 'validThrough': iso,
-             'opens': t[0] if t else '00:00', 'closes': t[1] if t else '00:00'}
-            for iso, t in sorted(FESTIVOS.get(l['key'], {}).items()) if t is not None]
+    import datetime
+    res = []
+    for iso, tramos in sorted(FESTIVOS.get(l['key'], {}).items()):
+        if tramos is None:
+            continue
+        for a, c in tramos or [('00:00', '00:00')]:
+            # lo que empieza pasada la medianoche cae en la fecha siguiente
+            dia = str(datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)) if a >= '24' else iso
+            res.append({'@type': 'OpeningHoursSpecification', 'validFrom': dia, 'validThrough': dia,
+                        'opens': hora_24(a), 'closes': c})
+    return res
 
 
 def schema(l):
@@ -1186,10 +1201,10 @@ def pagina(l, lang='es'):
   var F={js_f};
   function iso(x){{return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}}
   var ay=new Date(n);ay.setDate(ay.getDate()-1);var hoy=iso(n),ayer=iso(ay);
-  function tramos(f,wd){{if(F[f])return F[f].length?[F[f]]:[];return H.filter(function(r){{return r[0].indexOf(wd)>-1}}).map(function(r){{return [r[1],r[2]]}})}}
+  function tramos(f,wd){{if(F[f])return F[f];return H.filter(function(r){{return r[0].indexOf(wd)>-1}}).map(function(r){{return [r[1],r[2]]}})}}
   function fin(r){{var a=t(r[0]),c=t(r[1]);return c<=a?c+24:c}}
   tramos(hoy,d).forEach(function(r){{if(h>=t(r[0])&&h<Math.min(fin(r),24))on=true}});
-  tramos(ayer,prev).forEach(function(r){{if(fin(r)>24&&h<fin(r)-24)on=true}});
+  tramos(ayer,prev).forEach(function(r){{if(fin(r)>24&&h<fin(r)-24&&h>=t(r[0])-24)on=true}});
   var fb=document.getElementById('festivos');
   if(fb){{fb.querySelectorAll('tr').forEach(function(r){{if(r.dataset.f<hoy)r.remove();else if(r.dataset.f===hoy)r.className='hoy'}});if(!fb.querySelector('tr'))fb.remove()}}
   var es=document.getElementById('estado');es.hidden=false;es.classList.add(on?'si':'no');es.querySelector('.ot').textContent=on?'{t['open_now']}':'{t['closed_now']}';

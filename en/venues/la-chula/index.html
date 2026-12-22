@@ -396,7 +396,10 @@ footer{background:var(--ft-bg);border-top:1px solid var(--bdr);padding:44px clam
 <tr data-d="6"><td>Sunday</td><td>Closed</td></tr>
       </tbody></table>
       <div id="festivos"><p class="card-l" style="margin-top:22px">Holiday opening hours</p><table><tbody>
+<tr data-f="2026-12-24"><td>Thursday 24 December</td><td>Closed</td></tr>
 <tr data-f="2026-12-26"><td>Saturday 26 December</td><td>20:00 – 03:30</td></tr>
+<tr data-f="2026-12-31"><td>Thursday 31 December</td><td>Closed</td></tr>
+<tr data-f="2027-01-01"><td>Friday 1 January</td><td>Closed</td></tr>
 <tr data-f="2027-01-02"><td>Saturday 2 January</td><td>20:00 – 03:30</td></tr>
 <tr data-f="2027-01-05"><td>Tuesday 5 January</td><td>Open</td></tr>
       </tbody></table></div>
@@ -479,13 +482,13 @@ footer{background:var(--ft-bg);border-top:1px solid var(--bdr);padding:44px clam
   function t(s){var p=s.split(':');return +p[0]+p[1]/60}
   var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,prev=(d+6)%7,on=false;
   /* F = días especiales (locales/_festivos.json): mandan sobre el horario normal */
-  var F={"2026-12-26": ["20:00", "03:30"], "2027-01-02": ["20:00", "03:30"], "2027-01-05": null};
+  var F={"2026-12-24": [], "2026-12-26": [["20:00", "03:30"]], "2026-12-31": [], "2027-01-01": [], "2027-01-02": [["20:00", "03:30"]], "2027-01-05": null};
   function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
   var ay=new Date(n);ay.setDate(ay.getDate()-1);var hoy=iso(n),ayer=iso(ay);
-  function tramos(f,wd){if(F[f])return F[f].length?[F[f]]:[];return H.filter(function(r){return r[0].indexOf(wd)>-1}).map(function(r){return [r[1],r[2]]})}
+  function tramos(f,wd){if(F[f])return F[f];return H.filter(function(r){return r[0].indexOf(wd)>-1}).map(function(r){return [r[1],r[2]]})}
   function fin(r){var a=t(r[0]),c=t(r[1]);return c<=a?c+24:c}
   tramos(hoy,d).forEach(function(r){if(h>=t(r[0])&&h<Math.min(fin(r),24))on=true});
-  tramos(ayer,prev).forEach(function(r){if(fin(r)>24&&h<fin(r)-24)on=true});
+  tramos(ayer,prev).forEach(function(r){if(fin(r)>24&&h<fin(r)-24&&h>=t(r[0])-24)on=true});
   var fb=document.getElementById('festivos');
   if(fb){fb.querySelectorAll('tr').forEach(function(r){if(r.dataset.f<hoy)r.remove();else if(r.dataset.f===hoy)r.className='hoy'});if(!fb.querySelector('tr'))fb.remove()}
   var es=document.getElementById('estado');es.hidden=false;es.classList.add(on?'si':'no');es.querySelector('.ot').textContent=on?'Open now':'Closed now';

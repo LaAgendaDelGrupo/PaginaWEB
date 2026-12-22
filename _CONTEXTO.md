@@ -131,9 +131,10 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 - [ ] La IA de Google, al buscar «qué es Grupo 2.0», aún nombra Juanita como local abierto (el año 2020 es correcto). Desde el 30/11 `llms.txt` dice que Juanita ya no forma parte del grupo. Volver a mirar en enero.
 
 **Fiestas 2026/27 (dado el 22/12; en `locales/_festivos.json`):**
-- Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 24, 26 y 31/12, 2/1 y 5/1.
+- Los cuatro bares cierran el 24 y 31/12 y el 1/1 (confirmado).
+- Las Tablas y La Pequeña abren 25 y 26/12, 2/1 y 5/1. La Chula, 26/12, 2/1 y 5/1. La Peluquería, 26/12 y 2/1. Green, 24/12 (12:00–19:00 y 00:00–06:00), 26/12, 31/12 (desde las 00:30), 2/1 y 5/1; horas sacadas de Fourvenues.
 - La Traviesa: 24/12 hasta las 19:00 como tarde; 25 y 26/12 cerrada; 28–31/12 abierta; 1 y 2/1 cerrada; 5/1 hasta las 17:00; 6/1 cerrada.
-- [ ] Falta confirmar: si los días no nombrados (24, 31/12, 1/1…) están cerrados los bares (y Green el 25/12 y el 1/1), las horas de Green el 24 y el 31/12 (en la web pone solo «Abierto»), la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
+- [ ] Falta confirmar: si cierran La Chula, La Peluquería y Green el 25/12 y Green el 1/1, si Green abre de día el 31/12, la hora del 5/1 en los bares y Green, y la hora de cierre de La Traviesa el 31/12.
 - [ ] Poner los mismos horarios en Google Business y cerrar esos días en las reservas online de La Traviesa.
 
 **Ideas propuestas, sin hacer:**
