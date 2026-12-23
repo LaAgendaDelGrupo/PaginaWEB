@@ -561,7 +561,9 @@ def festivos_schema(l):
             dia = str(datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)) if a >= '24' else iso
             res.append({'@type': 'OpeningHoursSpecification', 'validFrom': dia, 'validThrough': dia,
                         'opens': hora_24(a), 'closes': c})
-    return res
+    # un día cerrado con madrugada abierta de la noche anterior: vale el tramo de madrugada, sin el «cerrado» que lo contradice
+    abiertos = {r['validFrom'] for r in res if r['opens'] != r['closes']}
+    return [r for r in res if r['opens'] != r['closes'] or r['validFrom'] not in abiertos]
 
 
 def schema(l):

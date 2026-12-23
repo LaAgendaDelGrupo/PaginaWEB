@@ -51,7 +51,7 @@
    "isPartOf": {
     "@id": "https://grupodospuntocero.com/#org"
    },
-   "dateModified": "2026-12-22"
+   "dateModified": "2026-12-23"
   },
   {
    "@type": "BreadcrumbList",
@@ -399,15 +399,17 @@ footer{background:var(--ft-bg);border-top:1px solid var(--bdr);padding:44px clam
       </tbody></table>
       <div id="festivos"><p class="card-l" style="margin-top:22px">Holiday opening hours</p><table><tbody>
 <tr data-f="2026-12-24"><td>Thursday 24 December</td><td>12:00 – 19:00<br>00:00 – 06:00 (after midnight)</td></tr>
+<tr data-f="2026-12-25"><td>Friday 25 December</td><td>Closed</td></tr>
 <tr data-f="2026-12-26"><td>Saturday 26 December</td><td>18:00 – 06:00</td></tr>
 <tr data-f="2026-12-31"><td>Thursday 31 December</td><td>00:30 – 06:00 (after midnight)</td></tr>
+<tr data-f="2027-01-01"><td>Friday 1 January</td><td>Closed</td></tr>
 <tr data-f="2027-01-02"><td>Saturday 2 January</td><td>18:00 – 06:00</td></tr>
-<tr data-f="2027-01-05"><td>Tuesday 5 January</td><td>Open</td></tr>
+<tr data-f="2027-01-05"><td>Tuesday 5 January</td><td>08:00 – 22:00</td></tr>
       </tbody></table></div>
       <div class="mic"><b>Paseo de la Castellana, 40 bis</b><span>Madrid · Paseo de la Castellana</span></div>
       <div class="mic"><b>656 48 50 99</b><span>WhatsApp & bookings</span></div>
       <a class="btn btn-wa" href="https://wa.me/34656485099?text=Hi%21%20I%E2%80%99d%20like%20to%20book%20at%20Green%202.0" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.124 1.527 5.854L0 24l6.335-1.508A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.584-.479-5.096-1.32l-.364-.217-3.763.896.944-3.669-.235-.378A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Message us</a>
-      <p class="revisado">Hours and details checked on <time datetime="2026-12-22">22 December 2026</time></p>
+      <p class="revisado">Hours and details checked on <time datetime="2026-12-23">23 December 2026</time></p>
     </aside>
   </div>
 </section>
@@ -496,7 +498,7 @@ footer{background:var(--ft-bg);border-top:1px solid var(--bdr);padding:44px clam
   function t(s){var p=s.split(':');return +p[0]+p[1]/60}
   var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,prev=(d+6)%7,on=false;
   /* F = días especiales (locales/_festivos.json): mandan sobre el horario normal */
-  var F={"2026-12-24": [["12:00", "19:00"], ["24:00", "06:00"]], "2026-12-26": [["18:00", "06:00"]], "2026-12-31": [["24:30", "06:00"]], "2027-01-02": [["18:00", "06:00"]], "2027-01-05": null};
+  var F={"2026-12-24": [["12:00", "19:00"], ["24:00", "06:00"]], "2026-12-25": [], "2026-12-26": [["18:00", "06:00"]], "2026-12-31": [["24:30", "06:00"]], "2027-01-01": [], "2027-01-02": [["18:00", "06:00"]], "2027-01-05": [["08:00", "22:00"]]};
   function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
   var ay=new Date(n);ay.setDate(ay.getDate()-1);var hoy=iso(n),ayer=iso(ay);
   function tramos(f,wd){if(F[f])return F[f];return H.filter(function(r){return r[0].indexOf(wd)>-1}).map(function(r){return [r[1],r[2]]})}
