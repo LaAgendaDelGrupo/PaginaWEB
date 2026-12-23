@@ -34,7 +34,7 @@ TEXTOS = {
     '/locales/la-traviesa/': 'Traviesa',
     '/en/': 'Grupo 2.0',
 }
-EXTRA = ['/robots.txt', '/sitemap.xml', '/llms.txt', '/og.jpg', '/favicon.png']
+EXTRA = ['/green/', '/robots.txt', '/sitemap.xml', '/llms.txt', '/og.jpg', '/favicon.png']
 
 fallos, avisos = [], []
 

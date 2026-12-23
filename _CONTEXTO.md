@@ -1,6 +1,6 @@
 # WEB 2.0 · Contexto del proyecto
 
-> Última actualización: **22/12/2026**
+> Última actualización: **23/12/2026**
 > Este archivo sirve para seguir el proyecto desde cualquier ordenador. Se actualiza al final de cada sesión de trabajo.
 > No se publica en la web (empieza por «_»), pero **el repositorio de GitHub es público**: aquí nunca van contraseñas, tokens, PINs, claves de API ni datos privados.
 
@@ -32,6 +32,7 @@ Web pública de **Grupo 2.0** (bares de copas, restaurante y discoteca en Madrid
 | `green-2-0/`, `contacto/`, `home/`… | Redirecciones de URLs de la web antigua (WordPress), lista `REDIRECCIONES` | **No** (generadas) |
 | `og.jpg` | Imagen para compartir (1200×630). Dice «6 locales» desde el 30/11 (retocada; no hay archivo de origen) | Sustituir archivo |
 | `traviesa/` | Desde el 30/11/2026, redirección a `traviesa.grupodospuntocero.com` (la web de La Traviesa la publica su agencia). Conserva los `?utm_…` | **No** (generada, en `REDIRECCIONES`) |
+| `green/` | Landing de campañas de Green, hecha por su agencia (publicada el 23/12/2026). Va tal cual: sin generador, sin sitemap y sin enlaces desde la web (`noindex`). El menú del día lo lee de una hoja de Google de la agencia | **No**: los cambios los manda la agencia en una carpeta nueva |
 | `menu/` | Menú del día por QR (herramienta interna). **Oculto desde el 11/11/2026:** no se publica (`exclude` en `_config.yml`); para reactivarlo, quitar `menu` de ahí | Sí |
 | `cartas/` | Cartas originales (PDF/imagen). La de La Pequeña no se publica desde el 22/12/2026 (`exclude` en `_config.yml`) | Sustituir archivo |
 | `fotos/<local>/1-4.webp`, `logos/` | Imágenes | Sustituir archivo |
@@ -122,7 +123,10 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
 **Agencias:**
 - [x] La Traviesa: su agencia publicó `traviesa.grupodospuntocero.com` con SSL. El 30/11 `/traviesa/` pasó a redirigir allí, salió del sitemap y todos los enlaces (páginas de La Traviesa ES/EN, `/eventos/`, `/en/events/`, `llms.txt`) apuntan al subdominio.
 - [ ] Search Console, mediados de diciembre: comprobar que `/traviesa/` sale como «Página con redirección» y deja de competir con el subdominio (el 30/11: 1.197 impresiones, 5 clics, posición 10).
-- [ ] Green: la agencia mandó la landing el 22/12 (enlace de WeTransfer en el correo; caduca a los 7 días). Descargada (Descargas, `green-servidor.zip`) y revisada, sin publicar. Correo con las correcciones enviado a la agencia el 22/12, a la espera de respuesta: teléfono de eventos, sin número de aforo, enlaces legales a `/#aviso`, `/#privacidad` y `/#cookies`, casillas de cookies desmarcadas, confirmación real del formulario, Google Analytics y menú del lunes. Cuando manden la corregida: actualizar nuestras políticas de cookies y privacidad, y subirla a `/green/` sin sitemap, sin enlaces y sin pasar por el generador.
+- [x] Green: la agencia mandó la landing corregida el 23/12; revisada y publicada en `/green/`. Políticas de privacidad y cookies de la portada actualizadas (formulario, Meta, Tag Manager, Fourvenues).
+- [ ] Green, la agencia se encarga de todo (decidido el 23/12): contactos del formulario, menú semanal, incidencias. Falta su revisión final en la dirección definitiva antes de activar campañas en enero.
+- [ ] Green, avisar a la agencia: el menú del lunes sigue vacío y, al enviar el formulario, no sale el confeti (`confettiFrom` no está definida en `green.js`; no afecta al envío).
+- [ ] Green: si más adelante se añade Google Analytics o Google Ads, actualizar la política de cookies.
 
 **GEO (para salir en las respuestas de IA), revisado el 18/11:**
 - [ ] Google Business de cada local: rango de precio por persona, descripción, atributos («bueno para grupos», «música», «reservas») y contestar reseñas. Es de donde la IA de Google saca horarios y precios.
@@ -228,3 +232,7 @@ Marca: negro, rosa `#EF89B0`, fucsia `#e0477e`, cyan `#66c6e0` · Archivo Black 
   - Recibida y revisada la landing de Green de su agencia; pendiente de sus correcciones.
   - Revisión completa de la web: 17 páginas, 117 enlaces y archivos, horarios, datos para Google, fichas y vista móvil, sin errores. Corregidos dos textos de la portada: «brunch de los domingos» (ningún local abre en domingo) y «6+ locales» → «6».
   - Próxima sesión: ver qué contesta la agencia de Green y seguir con su landing.
+- **23/12/2026:**
+  - Landing de Green corregida por su agencia: comparada con la anterior y probada en local (teléfono, aforo, enlaces legales, casillas de cookies, errores del formulario con respuestas simuladas, Fourvenues y móvil). Publicada en `/green/`.
+  - Políticas de privacidad y cookies de la portada actualizadas para incluir la landing.
+  - La revisión diaria comprueba también `/green/`.
